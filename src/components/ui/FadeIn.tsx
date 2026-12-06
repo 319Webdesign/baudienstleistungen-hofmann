@@ -43,6 +43,9 @@ export function FadeIn({
       return;
     }
 
+    // threshold 0: a tall block (e.g. the full project list on mobile) can
+    // never cover 15% of its own height inside the viewport, so it stayed
+    // invisible. Any visible pixel is enough to reveal it.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -50,7 +53,7 @@ export function FadeIn({
           observer.unobserve(node);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -50px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
 
     observer.observe(node);
