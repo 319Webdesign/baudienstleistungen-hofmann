@@ -14,6 +14,8 @@ type ContactBody = {
   projectType?: unknown;
   location?: unknown;
   message?: unknown;
+  timeframe?: unknown;
+  loadDetails?: unknown;
   privacy?: unknown;
 };
 
@@ -22,6 +24,20 @@ function singleLine(value: unknown, max: number): string {
   const text = value.trim();
   if (!text || text.length > max || /[\r\n]/.test(text)) return "";
   return text;
+}
+
+function optionalLine(
+  value: unknown,
+  max: number,
+): { ok: true; value: string } | { ok: false } {
+  if (value === undefined || value === null || value === "") {
+    return { ok: true, value: "" };
+  }
+  if (typeof value !== "string") return { ok: false };
+  const text = value.trim();
+  if (!text) return { ok: true, value: "" };
+  if (text.length > max || /[\r\n]/.test(text)) return { ok: false };
+  return { ok: true, value: text };
 }
 
 function messageText(value: unknown): string {
@@ -50,6 +66,8 @@ export async function POST(request: Request) {
   const projectType = singleLine(body.projectType, 80);
   const location = singleLine(body.location, 120);
   const message = messageText(body.message);
+  const timeframe = optionalLine(body.timeframe, 160);
+  const loadDetails = optionalLine(body.loadDetails, 240);
 
   if (!name) {
     return NextResponse.json(
@@ -93,6 +111,23 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!timeframe.ok) {
+    return NextResponse.json(
+      { ok: false, message: "Bitte kürzen Sie den Einsatzzeitraum." },
+      { status: 400 },
+    );
+  }
+
+  if (!loadDetails.ok) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: "Bitte kürzen Sie die Angabe zu Gewicht und Abmessungen.",
+      },
+      { status: 400 },
+    );
+  }
+
   if (body.privacy !== true) {
     return NextResponse.json(
       {
@@ -119,6 +154,8 @@ export async function POST(request: Request) {
       projectType,
       location,
       message,
+      timeframe: timeframe.value,
+      loadDetails: loadDetails.value,
     });
 
     return NextResponse.json({

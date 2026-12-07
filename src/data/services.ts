@@ -4,14 +4,19 @@ import {
   DraftingCompass,
   Hammer,
   Shovel,
+  Truck,
 } from "lucide-react";
 import { images } from "./images";
+import { craneServicePath, craneServiceSlug } from "./craneService";
 
 export type ServiceSlug =
   | "rohbau-betonarbeiten"
   | "umbau-sanierung"
   | "erdarbeiten-aussenanlagen"
-  | "spezialprojekte";
+  | "spezialprojekte"
+  | typeof craneServiceSlug;
+
+export type ServiceImage = { src: string; alt: string };
 
 export type Service = {
   id: ServiceSlug;
@@ -22,7 +27,8 @@ export type Service = {
   longDescription: string;
   items: string[];
   icon: LucideIcon;
-  image: { src: string; alt: string };
+  /** null, solange kein eigenes Einsatzfoto vorliegt */
+  image: ServiceImage | null;
   href: string;
 };
 
@@ -125,6 +131,29 @@ export const services: Service[] = [
     icon: DraftingCompass,
     image: images.services.spezial,
     href: "/leistungen/spezialprojekte",
+  },
+  {
+    id: craneServiceSlug,
+    slug: craneServiceSlug,
+    title: "Mobiler Kranservice & Baustellenlogistik",
+    shortTitle: "Kranservice",
+    description:
+      "Heben, versetzen und montieren mit dem kompakten Fassi-Ladekran – auch bei beengten Platzverhältnissen und grundsätzlich inklusive Bedienpersonal.",
+    longDescription:
+      "Mit unserem mobilen Fassi-Ladekran bieten wir Hebe-, Versetz- und Montagearbeiten inklusive Bedienpersonal. Die kompakte Bauweise des Krananhängers erreicht Einsatzorte, an denen große Kranfahrzeuge nur eingeschränkt Platz finden – vom privaten Garten über Hinterhöfe bis zu innerstädtischen Baustellen. Zum Leistungsumfang gehören Garten- und Landschaftsbau, Tief- und Betonbau, Hochbau und Sanierung, Unterstützung für Dachdecker und Zimmerer sowie Baustellenlogistik. Reichweite bis ca. 10,6 Meter, Funkfernsteuerung und wahlweise autarker Betrieb. Zulässige Lasten hängen von Ausladung und Einsatzbedingungen ab und werden vorab geprüft.",
+    items: [
+      "Garten- und Landschaftsbau",
+      "Tiefbau und Betonbau",
+      "Hochbau und Sanierung",
+      "Dachdecker und Zimmerer",
+      "Baustellenlogistik",
+      "Individuelle Kraneinsätze",
+      "Funkfernsteuerung",
+      "Grundsätzlich inklusive Bedienpersonal",
+    ],
+    icon: Truck,
+    image: null,
+    href: craneServicePath,
   },
 ];
 

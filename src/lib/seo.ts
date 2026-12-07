@@ -23,6 +23,7 @@ export function buildLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ConstructionBusiness"],
+    "@id": `${siteConfig.url}/#business`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     description: siteConfig.description,
@@ -45,8 +46,46 @@ export function buildLocalBusinessJsonLd() {
       addressRegion: siteConfig.contact.address.region,
       addressCountry: "DE",
     },
-    areaServed: siteConfig.contact.serviceArea,
+    areaServed: [
+      {
+        "@type": "City",
+        name: siteConfig.seo.location.city,
+      },
+      {
+        "@type": "AdministrativeArea",
+        name: siteConfig.seo.location.district,
+      },
+    ],
     openingHours: siteConfig.hours.weekdays,
+  };
+}
+
+export function buildServiceJsonLd(service: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    serviceType: service.serviceType ?? service.name,
+    description: service.description,
+    url: service.url,
+    provider: {
+      "@id": `${siteConfig.url}/#business`,
+    },
+    areaServed: [
+      {
+        "@type": "City",
+        name: siteConfig.seo.location.city,
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: siteConfig.seo.location.district,
+        },
+      },
+    ],
   };
 }
 

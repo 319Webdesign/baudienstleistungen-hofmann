@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/data/services";
 import { FadeIn } from "@/components/ui/FadeIn";
 
@@ -20,13 +21,15 @@ export function ServiceCard({ service, index = 0, badge }: ServiceCardProps) {
         className="group relative block h-full min-h-[420px] overflow-hidden rounded-[1.25rem] bg-primary shadow-[0_12px_40px_rgba(28,61,90,0.12)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(28,61,90,0.18)] sm:min-h-[460px] lg:min-h-[480px]"
         aria-label={`${service.title} – Mehr erfahren`}
       >
-        <Image
-          src={service.image.src}
-          alt={service.image.alt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+        {service.image ? (
+          <Image
+            src={service.image.src}
+            alt={service.image.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : null}
 
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"
@@ -47,6 +50,13 @@ export function ServiceCard({ service, index = 0, badge }: ServiceCardProps) {
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/90">
             {service.description}
           </p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+            Mehr erfahren
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden
+            />
+          </span>
         </div>
       </Link>
     </FadeIn>

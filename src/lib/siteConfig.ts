@@ -70,6 +70,7 @@ export const siteConfig = {
   navigation: [
     { label: "Startseite", href: "/" },
     { label: "Leistungen", href: "/leistungen" },
+    { label: "Kranservice", href: "/leistungen/mobiler-kranservice" },
     { label: "Projekte", href: "/projekte" },
     { label: "Über mich", href: "/ueber-mich" },
     { label: "Kontakt", href: "/kontakt" },

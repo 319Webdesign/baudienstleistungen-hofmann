@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { projectTypes } from "@/data/content";
+import { craneProjectType, projectTypes } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -11,9 +12,18 @@ type FormState = "idle" | "submitting" | "success" | "error";
 /**
  * Kontaktformular. Sendet an /api/contact und von dort per SMTP an das Postfach.
  */
+function presetProjectType(value: string | null): string {
+  if (!value) return "";
+  return (projectTypes as readonly string[]).includes(value) ? value : "";
+}
+
 export function ContactForm() {
+  const searchParams = useSearchParams();
+  const preset = presetProjectType(searchParams.get("projekt"));
+  const [projectType, setProjectType] = useState(preset);
   const [state, setState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const isCraneRequest = projectType === craneProjectType;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,6 +40,8 @@ export function ContactForm() {
       projectType: String(formData.get("projectType") ?? ""),
       location: String(formData.get("location") ?? ""),
       message: String(formData.get("message") ?? ""),
+      timeframe: String(formData.get("timeframe") ?? ""),
+      loadDetails: String(formData.get("loadDetails") ?? ""),
       privacy: formData.get("privacy") === "on",
     };
 
@@ -49,6 +61,7 @@ export function ContactForm() {
       }
 
       form.reset();
+      setProjectType(preset);
       setState("success");
     } catch (error) {
       setErrorMessage(
@@ -146,7 +159,8 @@ export function ContactForm() {
             name="projectType"
             required
             className={inputClass}
-            defaultValue=""
+            value={projectType}
+            onChange={(event) => setProjectType(event.target.value)}
           >
             <option value="" disabled>
               Bitte auswählen
@@ -158,17 +172,48 @@ export function ContactForm() {
             ))}
           </select>
         </Field>
-        <Field label="Projektort" htmlFor="location" required>
+        <Field
+          label={isCraneRequest ? "Einsatzort" : "Projektort"}
+          htmlFor="location"
+          required
+        >
           <input
             id="location"
             name="location"
             type="text"
             required
             className={inputClass}
-            placeholder="Ort / PLZ"
+            placeholder={isCraneRequest ? "Ort des Kraneinsatzes" : "Ort / PLZ"}
           />
         </Field>
       </div>
+
+      {isCraneRequest ? (
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Gewünschter Einsatzzeitraum" htmlFor="timeframe" optional>
+            <input
+              id="timeframe"
+              name="timeframe"
+              type="text"
+              className={inputClass}
+              placeholder="z. B. KW 12 oder nach Absprache"
+            />
+          </Field>
+          <Field
+            label="Gewicht und Abmessungen"
+            htmlFor="loadDetails"
+            optional
+          >
+            <input
+              id="loadDetails"
+              name="loadDetails"
+              type="text"
+              className={inputClass}
+              placeholder="Falls bekannt"
+            />
+          </Field>
+        </div>
+      ) : null}
 
       <Field label="Nachricht" htmlFor="message" required>
         <textarea
@@ -177,7 +222,11 @@ export function ContactForm() {
           required
           rows={5}
           className={cnTextarea}
-          placeholder="Beschreiben Sie kurz Ihr Vorhaben …"
+          placeholder={
+            isCraneRequest
+              ? "Beschreiben Sie den Kraneinsatz und den Einsatzort …"
+              : "Beschreiben Sie kurz Ihr Vorhaben …"
+          }
         />
       </Field>
 

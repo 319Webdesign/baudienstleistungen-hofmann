@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { canonicalUrl } from "@/lib/seo";
 import { services } from "@/data/services";
+import { craneServiceSlug } from "@/data/craneService";
 import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: canonicalUrl(service.href),
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: service.slug === craneServiceSlug ? 0.9 : 0.8,
     })),
     ...projects.map((project) => ({
       url: canonicalUrl(project.href),

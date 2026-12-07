@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
-import { cn } from "@/lib/utils";
+import { cn, isNavItemActive } from "@/lib/utils";
 
 export function Header() {
   const pathname = usePathname();
@@ -63,16 +63,17 @@ export function Header() {
           aria-label="Hauptnavigation"
         >
           {siteConfig.navigation.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const active = isNavItemActive(
+              item.href,
+              pathname,
+              siteConfig.navigation.map((entry) => entry.href),
+            );
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-md px-3.5 py-2 text-base font-medium transition-colors",
+                  "rounded-md px-2.5 py-2 text-base font-medium transition-colors xl:px-3.5",
                   active
                     ? "text-orange"
                     : "text-anthracite/80 hover:text-orange",

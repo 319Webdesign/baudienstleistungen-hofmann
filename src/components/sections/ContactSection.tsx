@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Mail, MapPin, Phone, Navigation } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { ContactForm } from "@/components/ui/ContactForm";
@@ -61,7 +62,16 @@ export function ContactSection() {
           </FadeIn>
 
           <FadeIn delay={100}>
-            <ContactForm />
+            <Suspense
+              fallback={
+                <div
+                  className="min-h-[640px] rounded-xl bg-white shadow-[0_8px_30px_rgba(28,31,33,0.06)]"
+                  aria-hidden
+                />
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </FadeIn>
         </div>
       </div>

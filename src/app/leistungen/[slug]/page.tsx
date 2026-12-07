@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getServiceBySlug, services, type ServiceSlug } from "@/data/services";
+import { craneServiceSlug } from "@/data/craneService";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -14,7 +15,9 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return services
+    .filter((service) => service.slug !== craneServiceSlug)
+    .map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -32,12 +35,16 @@ export async function generateMetadata({
     },
     openGraph: {
       url: canonical,
-      images: [
-        {
-          url: service.image.src,
-          alt: service.image.alt,
-        },
-      ],
+      ...(service.image
+        ? {
+            images: [
+              {
+                url: service.image.src,
+                alt: service.image.alt,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }
@@ -45,9 +52,10 @@ export async function generateMetadata({
 export default async function ServiceDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const service = getServiceBySlug(slug as ServiceSlug);
-  if (!service) notFound();
+  if (!service?.image) notFound();
 
   const Icon = service.icon;
+  const image = service.image;
 
   return (
     <>
@@ -62,7 +70,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         eyebrow="Leistung"
         title={service.title}
         description={service.description}
-        image={service.image}
+        image={image}
         breadcrumbs={[
           { label: "Startseite", href: "/" },
           { label: "Leistungen", href: "/leistungen" },
@@ -107,8 +115,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <FadeIn delay={100}>
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
               <Image
-                src={service.image.src}
-                alt={service.image.alt}
+                src={image.src}
+                alt={image.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import { cn, isNavItemActive } from "@/lib/utils";
 
 type MobileNavigationProps = {
   open: boolean;
@@ -43,10 +43,11 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         <div className="flex-1 overflow-y-auto px-6 py-8">
           <ul className="space-y-1">
             {siteConfig.navigation.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const active = isNavItemActive(
+                item.href,
+                pathname,
+                siteConfig.navigation.map((entry) => entry.href),
+              );
               return (
                 <li key={item.href}>
                   <Link

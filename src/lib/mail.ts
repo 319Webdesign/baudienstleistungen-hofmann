@@ -21,6 +21,8 @@ export type ContactMail = {
   projectType: string;
   location: string;
   message: string;
+  timeframe?: string;
+  loadDetails?: string;
 };
 
 function requireEnv(name: string): string {
@@ -80,6 +82,17 @@ export async function sendContactMail(input: ContactMail) {
     `Telefon: ${input.phone}`,
     `Art des Projekts: ${input.projectType}`,
     `Projektort: ${input.location}`,
+  );
+
+  if (input.timeframe) {
+    lines.push(`Gewünschter Einsatzzeitraum: ${input.timeframe}`);
+  }
+
+  if (input.loadDetails) {
+    lines.push(`Gewicht und Abmessungen: ${input.loadDetails}`);
+  }
+
+  lines.push(
     "",
     "Nachricht:",
     input.message,

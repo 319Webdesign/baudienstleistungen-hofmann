@@ -141,6 +141,10 @@ export const aboutHighlights = [
   "Verantwortung – beruflich & ehrenamtlich",
 ] as const;
 
+export const craneProjectType = "Mobiler Kranservice" as const;
+
+export const craneInquiryHref = `/kontakt?projekt=${encodeURIComponent(craneProjectType)}`;
+
 export const projectTypes = [
   "Rohbau",
   "Betonarbeiten",
@@ -149,5 +153,6 @@ export const projectTypes = [
   "Erdarbeiten",
   "Außenanlagen",
   "Sonderfundament",
+  craneProjectType,
   "anderes Bauprojekt",
 ] as const;
