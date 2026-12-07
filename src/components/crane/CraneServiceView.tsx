@@ -98,7 +98,7 @@ function CraneHero({ image }: { image: CraneMedia["cover"] }) {
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-contain object-right"
         />
       ) : null}
       {image ? (

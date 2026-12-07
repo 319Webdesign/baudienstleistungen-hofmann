@@ -24,7 +24,51 @@ export const craneMeta = {
 } as const;
 
 /** Dateiname → Alt-Text. Neue Dateien ohne Eintrag erhalten einen sachlichen Standardtext. */
-export const craneMediaAlts: Record<string, string> = {};
+export const craneMediaAlts: Record<string, string> = {
+  "IMG_3792.JPG":
+    "Mobiler Fassi F40 Ladekran von Baudienstleistungen Hofmann mit ausgefahrenem Ausleger zwischen Wohnhäusern",
+  "IMG_3793.JPG":
+    "Fassi F40 Krananhänger mit ausgefahrenem Ausleger vor einem Wohnhaus",
+  "IMG_4005.JPG":
+    "Fassi F40 Ladekran auf dem Krananhänger von Baudienstleistungen Hofmann",
+  "IMG_4027.JPG":
+    "Fassi F40 Ladekran hebt einen Bigbag auf einem Hof",
+  "IMG_4025.JPG":
+    "Mobiler Ladekran hebt einen Bigbag über einen Anhänger",
+  "IMG_3978.JPG":
+    "Krananhänger von Baudienstleistungen Hofmann mit Plane und Stromaggregat",
+  "IMG_3980.JPG":
+    "Krananhänger von Baudienstleistungen Hofmann am Zugfahrzeug",
+  "IMG_3979.JPG":
+    "Heckansicht des Krananhängers von Baudienstleistungen Hofmann",
+  "IMG_3791.mp4":
+    "Einsatzvideo des mobilen Fassi F40 Ladekrans zwischen Wohnhäusern",
+  "IMG_3791.MOV":
+    "Einsatzvideo des mobilen Fassi F40 Ladekrans zwischen Wohnhäusern",
+  "IMG_4026.mp4":
+    "Einsatzvideo: Fassi F40 Ladekran hebt einen Bigbag",
+  "IMG_4026.MOV":
+    "Einsatzvideo: Fassi F40 Ladekran hebt einen Bigbag",
+};
+
+/**
+ * Sichtbare Reihenfolge. Erstes Bild wird Hero und Startseitenbild,
+ * das zweite die Bild-Text-Sektion, das dritte die Technik-Sektion.
+ */
+export const craneMediaOrder = [
+  "IMG_3792.JPG",
+  "IMG_4027.JPG",
+  "IMG_4005.JPG",
+  "IMG_4025.JPG",
+  "IMG_3793.JPG",
+  "IMG_3978.JPG",
+  "IMG_3980.JPG",
+  "IMG_3979.JPG",
+  "IMG_3791.mp4",
+  "IMG_4026.mp4",
+  "IMG_3791.MOV",
+  "IMG_4026.MOV",
+] as const;
 
 export const craneHero = {
   eyebrow: "Mobiler Kranservice & Baustellenlogistik",

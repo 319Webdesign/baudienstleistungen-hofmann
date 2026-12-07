@@ -2,7 +2,7 @@ import "server-only";
 
 import fs from "node:fs";
 import path from "node:path";
-import { craneMediaAlts } from "@/data/craneService";
+import { craneMediaAlts, craneMediaOrder } from "@/data/craneService";
 import type { GalleryMedia, ImageAsset } from "@/data/images";
 
 const VIDEO_EXT = /\.(mov|mp4|webm|m4v)$/i;
@@ -42,6 +42,19 @@ function isCoverName(file: string): boolean {
   return base === "cover" || base === "hero";
 }
 
+function orderFiles(files: string[]): string[] {
+  const rank = new Map(
+    craneMediaOrder.map((name, index) => [name.toLowerCase(), index]),
+  );
+
+  return [...files].sort((a, b) => {
+    const rankA = rank.get(a.toLowerCase()) ?? 1000;
+    const rankB = rank.get(b.toLowerCase()) ?? 1000;
+    if (rankA !== rankB) return rankA - rankB;
+    return a.localeCompare(b, "de", { numeric: true });
+  });
+}
+
 function altFor(file: string, type: GalleryMedia["type"], index: number): string {
   const custom = craneMediaAlts[file];
   if (custom) return custom;
@@ -70,12 +83,13 @@ export function loadCraneMedia(): CraneMedia {
     return { cover: null, detailImage: null, specImage: null, gallery: [] };
   }
 
-  const images = files.filter((file) => IMAGE_EXT.test(file));
+  const sorted = orderFiles(files);
+  const images = sorted.filter((file) => IMAGE_EXT.test(file));
   const coverFile =
     images.find((file) => isCoverName(file)) ?? images[0] ?? null;
   const ordered = coverFile
-    ? [coverFile, ...files.filter((file) => file !== coverFile)]
-    : files;
+    ? [coverFile, ...sorted.filter((file) => file !== coverFile)]
+    : sorted;
 
   let imageCount = 0;
   let videoCount = 0;

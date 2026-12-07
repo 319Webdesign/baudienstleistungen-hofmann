@@ -18,13 +18,13 @@ export function CraneHighlight() {
         >
           {cover ? (
             <FadeIn direction="from-center-left">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-primary shadow-lg">
                 <Image
                   src={cover.src}
                   alt={cover.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             </FadeIn>
