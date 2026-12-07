@@ -86,35 +86,13 @@ export function CraneServiceView({ media }: CraneServiceViewProps) {
 
 function CraneHero({ image }: { image: CraneMedia["cover"] }) {
   return (
-    <section
-      className={`relative isolate overflow-hidden bg-primary text-white ${
-        image ? "min-h-[68vh] sm:min-h-[74vh]" : ""
-      }`}
-    >
-      {image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-contain object-right"
-        />
-      ) : null}
-      {image ? (
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-primary via-primary/88 to-primary/55"
-          aria-hidden
-        />
-      ) : null}
-
+    <section className="bg-primary text-white">
       <div
-        className={`relative mx-auto flex max-w-7xl flex-col justify-end px-4 sm:px-6 lg:px-8 ${
-          image
-            ? "min-h-[68vh] pb-14 pt-16 sm:min-h-[74vh] sm:pb-16 sm:pt-20"
-            : "py-16 sm:py-20 lg:py-24"
+        className={`mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:gap-14 lg:px-8 lg:py-20 ${
+          image ? "lg:grid-cols-[1.05fr_0.95fr]" : ""
         }`}
       >
+        <div>
         <nav aria-label="Brotkrumen" className="mb-5">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-white/65">
             <li>
@@ -170,6 +148,21 @@ function CraneHero({ image }: { image: CraneMedia["cover"] }) {
         <p className="mt-8 max-w-2xl text-sm font-semibold tracking-wide text-white/80 sm:text-base">
           {craneHero.tagline}
         </p>
+        </div>
+
+        {image ? (
+          <div className="overflow-hidden rounded-xl bg-dark-gray shadow-lg">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={1536}
+              height={2048}
+              priority
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="h-auto w-full"
+            />
+          </div>
+        ) : null}
       </div>
     </section>
   );
@@ -284,17 +277,11 @@ function CraneUseCases() {
           />
         </FadeIn>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {craneUseCaseGroups.map((group, index) => {
             const Icon = useCaseIcons[group.id];
-            const wide = group.id === "individuell";
             return (
-              <FadeIn
-                key={group.id}
-                delay={index * 70}
-                as="article"
-                className={wide ? "h-full md:col-span-2" : "h-full"}
-              >
+              <FadeIn key={group.id} delay={index * 70} as="article" className="h-full">
                 <div className="flex h-full flex-col rounded-xl border border-primary/10 bg-surface p-6 sm:p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white">
                     <Icon className="h-6 w-6" aria-hidden />
@@ -302,7 +289,7 @@ function CraneUseCases() {
                   <h3 className="mt-5 text-2xl font-bold text-anthracite">
                     {group.title}
                   </h3>
-                  <p className="mt-3 max-w-3xl leading-relaxed text-muted">{group.text}</p>
+                  <p className="mt-3 leading-relaxed text-muted">{group.text}</p>
                   {group.items.length > 0 ? (
                     <ul className="mt-5 space-y-2">
                       {group.items.map((item) => (
@@ -315,12 +302,11 @@ function CraneUseCases() {
                         </li>
                       ))}
                     </ul>
-                  ) : null}
-                  {wide ? (
+                  ) : (
                     <div className="mt-6">
                       <Button href={craneInquiryHrefPath}>Kraneinsatz anfragen</Button>
                     </div>
-                  ) : null}
+                  )}
                 </div>
               </FadeIn>
             );
