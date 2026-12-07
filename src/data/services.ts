@@ -140,7 +140,7 @@ export const services: Service[] = [
     description:
       "Heben, versetzen und montieren mit dem kompakten Fassi-Ladekran – auch bei beengten Platzverhältnissen und grundsätzlich inklusive Bedienpersonal.",
     longDescription:
-      "Mit unserem mobilen Fassi-Ladekran bieten wir Hebe-, Versetz- und Montagearbeiten inklusive Bedienpersonal. Die kompakte Bauweise des Krananhängers erreicht Einsatzorte, an denen große Kranfahrzeuge nur eingeschränkt Platz finden – vom privaten Garten über Hinterhöfe bis zu innerstädtischen Baustellen. Zum Leistungsumfang gehören Garten- und Landschaftsbau, Tief- und Betonbau, Hochbau und Sanierung, Unterstützung für Dachdecker und Zimmerer sowie Baustellenlogistik. Reichweite bis ca. 10,6 Meter, Funkfernsteuerung und wahlweise autarker Betrieb. Zulässige Lasten hängen von Ausladung und Einsatzbedingungen ab und werden vorab geprüft.",
+      "Mit unserem mobilen Fassi-Ladekran bieten wir Hebe-, Versetz- und Montagearbeiten inklusive Bedienpersonal. Die kompakte Bauweise des Krananhängers erreicht Einsatzorte, an denen große Kranfahrzeuge nur eingeschränkt Platz finden – vom privaten Garten über Hinterhöfe bis zu innerstädtischen Baustellen. Zum Leistungsumfang gehören Garten- und Landschaftsbau, Tief- und Betonbau, Hochbau und Sanierung, Unterstützung für Dachdecker und Zimmerer sowie Baustellenlogistik. Reichweite bis ca. 12,50 Meter, Funkfernsteuerung und wahlweise autarker Betrieb. Zulässige Lasten hängen von Ausladung und Einsatzbedingungen ab und werden vorab geprüft.",
     items: [
       "Garten- und Landschaftsbau",
       "Tiefbau und Betonbau",

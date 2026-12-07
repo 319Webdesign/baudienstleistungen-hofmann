@@ -147,7 +147,7 @@ function CraneHero({ image }: { image: CraneMedia["cover"] }) {
               href="#einsatzmoeglichkeiten"
               size="lg"
               variant="outline"
-              className="border-white/40 text-white hover:bg-white hover:text-primary"
+              className="border-white/40 text-white hover:border-white hover:bg-white! hover:text-primary!"
             >
               Einsatzmöglichkeiten entdecken
             </Button>

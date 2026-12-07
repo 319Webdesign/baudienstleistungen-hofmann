@@ -84,9 +84,9 @@ export const craneHero = {
 export const craneStats = [
   {
     id: "reichweite",
-    value: "10,6 m",
+    value: "12,50 m",
     label: "Reichweite",
-    text: "Bis zu ca. 10,6 Meter. Die nutzbare Reichweite hängt von Auslegerstellung und Einsatzort ab.",
+    text: "Bis zu ca. 12,50 Meter. Die nutzbare Reichweite hängt von Auslegerstellung und Einsatzort ab.",
   },
   {
     id: "anhaenger",
@@ -197,8 +197,8 @@ export const craneSpecs = [
   { label: "Kranmodell", value: "Fassi F40 Ladekran" },
   { label: "Anhänger", value: "3,5-Tonnen-Tandem-Krananhänger" },
   { label: "Hubmomentklasse", value: "Ca. 4 Metertonnen" },
-  { label: "Reichweite", value: "Bis ca. 10,6 Meter" },
-  { label: "Hydraulische Ausschübe", value: "5" },
+  { label: "Reichweite", value: "Bis ca. 12,50 Meter" },
+  { label: "Hydraulische Ausschübe", value: "4" },
   { label: "Manuelle Ausschübe", value: "1" },
   { label: "Steuerung", value: "Funkfernsteuerung" },
   { label: "Autarker Betrieb", value: "Eigenes Stromaggregat" },
@@ -267,7 +267,7 @@ export const craneFaqs: FAQItem[] = [
     id: "kran-reichweite",
     question: "Wie groß ist die Reichweite des Ladekrans?",
     answer:
-      "Die Reichweite des Fassi F40 beträgt bis zu ca. 10,6 Meter. Die nutzbare Reichweite hängt von der Auslegerstellung, der Abstützung und den Bedingungen am Einsatzort ab.",
+      "Die Reichweite des Fassi F40 beträgt bis zu ca. 12,50 Meter. Die nutzbare Reichweite hängt von der Auslegerstellung, der Abstützung und den Bedingungen am Einsatzort ab.",
   },
   {
     id: "kran-personal",
@@ -323,7 +323,7 @@ export const craneHighlight = {
     "Heben, versetzen und montieren mit dem kompakten Fassi-Ladekran – auch dort, wo große Kranfahrzeuge kaum Platz finden. Inklusive Bedienpersonal.",
   points: [
     "Kompakte Bauweise des Fassi F40 Ladekrans",
-    "Bis zu ca. 10,6 Meter Reichweite",
+    "Bis zu ca. 12,50 Meter Reichweite",
     "Präzise Positionierung per Funkfernsteuerung",
     "Bedienpersonal inklusive",
   ],
