@@ -85,81 +85,93 @@ export function CraneServiceView({ media }: CraneServiceViewProps) {
 }
 
 function CraneHero({ image }: { image: CraneMedia["cover"] }) {
+  const taglineParts = craneHero.tagline
+    .split(". ")
+    .map((part) => part.replace(/\.$/, ""));
+
   return (
-    <section className="bg-primary text-white">
+    <section className="overflow-hidden bg-primary text-white">
       <div
-        className={`mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:gap-14 lg:px-8 lg:py-20 ${
-          image ? "lg:grid-cols-[1.05fr_0.95fr]" : ""
-        }`}
+        className={
+          image
+            ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,36rem)] lg:items-center"
+            : undefined
+        }
       >
-        <div>
-        <nav aria-label="Brotkrumen" className="mb-5">
-          <ol className="flex flex-wrap items-center gap-1 text-sm text-white/65">
-            <li>
-              <Link href="/" className="transition-colors hover:text-orange-light">
-                Startseite
-              </Link>
-            </li>
-            <li className="flex items-center gap-1">
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-              <Link
-                href="/leistungen"
-                className="transition-colors hover:text-orange-light"
-              >
-                Leistungen
-              </Link>
-            </li>
-            <li className="flex items-center gap-1">
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-              <span className="text-white/90">Mobiler Kranservice</span>
-            </li>
-          </ol>
-        </nav>
+        <div className="mx-auto flex w-full max-w-2xl flex-col justify-center px-4 py-12 sm:px-6 sm:py-16 lg:mx-0 lg:max-w-none lg:py-16 lg:pr-12 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+2rem))]">
+          <nav aria-label="Brotkrumen" className="mb-6">
+            <ol className="flex flex-wrap items-center gap-1 text-sm text-white/65">
+              <li>
+                <Link href="/" className="transition-colors hover:text-orange-light">
+                  Startseite
+                </Link>
+              </li>
+              <li className="flex items-center gap-1">
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+                <Link
+                  href="/leistungen"
+                  className="transition-colors hover:text-orange-light"
+                >
+                  Leistungen
+                </Link>
+              </li>
+              <li className="flex items-center gap-1">
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+                <span className="text-white/90">Mobiler Kranservice</span>
+              </li>
+            </ol>
+          </nav>
 
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-orange-light">
-          {craneHero.eyebrow}
-        </p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.12] text-white sm:text-5xl lg:text-6xl">
-          {craneHero.title}
-        </h1>
-        <p className="mt-4 text-lg font-semibold tracking-wide text-orange-light sm:text-xl">
-          {craneHero.action}
-        </p>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-          {craneHero.description}
-        </p>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-          {craneHero.lead}
-        </p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-orange-light">
+            {craneHero.eyebrow}
+          </p>
+          <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-[3.35rem]">
+            {craneHero.title}
+          </h1>
+          <span className="mt-5 block h-1 w-14 rounded-full bg-orange" aria-hidden />
+          <p className="mt-5 text-lg font-semibold text-white sm:text-xl">
+            {craneHero.action}
+          </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            {craneHero.description}
+          </p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/70">
+            {craneHero.lead}
+          </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href={craneInquiryHrefPath} size="lg">
-            Kraneinsatz anfragen
-          </Button>
-          <Button
-            href="#einsatzmoeglichkeiten"
-            size="lg"
-            variant="outline"
-            className="border-white/40 text-white hover:bg-white hover:text-primary"
-          >
-            Einsatzmöglichkeiten entdecken
-          </Button>
-        </div>
-        <p className="mt-8 max-w-2xl text-sm font-semibold tracking-wide text-white/80 sm:text-base">
-          {craneHero.tagline}
-        </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button href={craneInquiryHrefPath} size="lg">
+              Kraneinsatz anfragen
+            </Button>
+            <Button
+              href="#einsatzmoeglichkeiten"
+              size="lg"
+              variant="outline"
+              className="border-white/40 text-white hover:bg-white hover:text-primary"
+            >
+              Einsatzmöglichkeiten entdecken
+            </Button>
+          </div>
+
+          <ul className="mt-8 flex max-w-2xl flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
+            {taglineParts.map((part) => (
+              <li key={part} className="flex items-center gap-2 text-sm text-white/75">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange" aria-hidden />
+                {part}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {image ? (
-          <div className="overflow-hidden rounded-xl bg-dark-gray shadow-lg">
+          <div className="relative aspect-[3/4] w-full self-center">
             <Image
               src={image.src}
               alt={image.alt}
-              width={1536}
-              height={2048}
+              fill
               priority
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="h-auto w-full"
+              sizes="(max-width: 1024px) 100vw, 36rem"
+              className="object-cover"
             />
           </div>
         ) : null}
