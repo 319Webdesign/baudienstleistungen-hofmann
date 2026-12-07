@@ -15,7 +15,7 @@ export function HeroSection() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[center_72%]"
+        className="object-cover object-[center_38%]"
       />
       <div
         className="absolute inset-0 bg-gradient-to-r from-primary via-primary/82 to-primary/45"

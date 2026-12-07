@@ -4,8 +4,8 @@
  */
 export const images = {
   hero: {
-    src: "/mauer.webp",
-    alt: "Mauerarbeiten und Rohbau auf der Baustelle",
+    src: "/projekte/Urban/2efb34d2-9f03-4356-a643-1f737fd931caweb.webp",
+    alt: "Projekt Urban Groß-Bieberau – Gartenanlage mit Naturstein und Terrasse",
   },
   about: {
     src: "/über-mich.jpeg",
