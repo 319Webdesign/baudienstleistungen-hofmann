@@ -164,13 +164,12 @@ function CraneHero({ image }: { image: CraneMedia["cover"] }) {
         </div>
 
         {image ? (
-          <div className="relative aspect-[3/4] w-full self-center">
+          <div className="relative hidden aspect-[3/4] w-full self-center lg:block">
             <Image
               src={image.src}
               alt={image.alt}
               fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 36rem"
+              sizes="36rem"
               className="object-cover"
             />
           </div>
