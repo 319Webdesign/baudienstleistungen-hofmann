@@ -12,21 +12,20 @@ export function CraneHighlight() {
     <section className="bg-surface py-16 sm:py-20 lg:py-24" id="kranservice">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
-          className={`grid items-center gap-10 lg:gap-14 ${
-            cover ? "lg:grid-cols-[1.05fr_0.95fr]" : ""
+          className={`grid items-center gap-10 lg:gap-16 ${
+            cover ? "lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]" : ""
           }`}
         >
           {cover ? (
             <FadeIn direction="from-center-left">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-primary shadow-lg">
-                <Image
-                  src={cover.src}
-                  alt={cover.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain"
-                />
-              </div>
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                width={4284}
+                height={5712}
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="h-auto w-full rounded-xl"
+              />
             </FadeIn>
           ) : null}
 
