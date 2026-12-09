@@ -9,7 +9,13 @@ import { Button } from "@/components/ui/Button";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { cn, isNavItemActive } from "@/lib/utils";
 
-export function Header() {
+type NavigationItem = (typeof siteConfig.navigation)[number];
+
+export function Header({
+  navigation,
+}: {
+  navigation: readonly NavigationItem[];
+}) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -62,11 +68,11 @@ export function Header() {
           className="hidden items-center justify-center gap-1 lg:flex"
           aria-label="Hauptnavigation"
         >
-          {siteConfig.navigation.map((item) => {
+          {navigation.map((item) => {
             const active = isNavItemActive(
               item.href,
               pathname,
-              siteConfig.navigation.map((entry) => entry.href),
+              navigation.map((entry) => entry.href),
             );
             return (
               <Link
@@ -123,7 +129,11 @@ export function Header() {
         </button>
       </div>
 
-      <MobileNavigation open={open} onClose={() => setOpen(false)} />
+      <MobileNavigation
+        open={open}
+        navigation={navigation}
+        onClose={() => setOpen(false)}
+      />
     </header>
   );
 }

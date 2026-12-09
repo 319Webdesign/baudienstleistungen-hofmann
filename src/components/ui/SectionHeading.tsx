@@ -7,6 +7,7 @@ type SectionHeadingProps = {
   align?: "left" | "center";
   light?: boolean;
   as?: "h1" | "h2";
+  id?: string;
   className?: string;
 };
 
@@ -17,6 +18,7 @@ export function SectionHeading({
   align = "left",
   light = false,
   as: Tag = "h2",
+  id,
   className,
 }: SectionHeadingProps) {
   return (
@@ -38,6 +40,7 @@ export function SectionHeading({
         </p>
       ) : null}
       <Tag
+        id={id}
         className={cn(
           "text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.75rem]",
           light ? "text-white" : "text-anthracite",

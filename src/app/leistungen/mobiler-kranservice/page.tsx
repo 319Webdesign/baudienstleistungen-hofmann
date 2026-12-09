@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CraneServiceView } from "@/components/crane/CraneServiceView";
+import { ServiceNewsSection } from "@/components/news/ServiceNewsSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -8,6 +9,7 @@ import {
   craneInquiryHrefPath,
   craneMeta,
   craneServicePath,
+  craneServiceSlug,
 } from "@/data/craneService";
 import { loadCraneMedia } from "@/lib/loadCraneMedia";
 import {
@@ -60,6 +62,7 @@ export default function MobilerKranservicePage() {
       />
       <JsonLd data={buildFaqJsonLd(craneFaqs)} />
       <CraneServiceView media={media} />
+      <ServiceNewsSection serviceSlug={craneServiceSlug} />
       <CTASection
         eyebrow={craneClosing.eyebrow}
         title={craneClosing.title}

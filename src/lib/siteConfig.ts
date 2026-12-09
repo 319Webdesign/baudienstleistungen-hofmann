@@ -72,6 +72,7 @@ export const siteConfig = {
     { label: "Leistungen", href: "/leistungen" },
     { label: "Kranservice", href: "/leistungen/mobiler-kranservice" },
     { label: "Projekte", href: "/projekte" },
+    { label: "Aktuelles", href: "/aktuelles" },
     { label: "Über mich", href: "/ueber-mich" },
     { label: "Kontakt", href: "/kontakt" },
   ] as const,

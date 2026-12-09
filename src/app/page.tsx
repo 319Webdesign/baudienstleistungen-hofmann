@@ -8,6 +8,7 @@ import { ProjectSection } from "@/components/sections/ProjectSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { AudienceSection } from "@/components/sections/AudienceSection";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { HomeNewsSection } from "@/components/sections/HomeNewsSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { siteConfig } from "@/lib/siteConfig";
 import { canonicalUrl } from "@/lib/seo";
@@ -37,6 +38,7 @@ export default function HomePage() {
       <ProcessSection />
       <AudienceSection />
       <FAQSection />
+      <HomeNewsSection />
       <CTASection />
     </>
   );

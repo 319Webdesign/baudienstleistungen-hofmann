@@ -7,9 +7,9 @@ import { craneInquiryHref } from "@/data/content";
  *
  * Bilder und Videos später nach public/kranservice/ legen.
  * Optionale Alt-Texte über craneMediaAlts, Schlüssel ist der Dateiname.
- * News und die Projektkategorie „Kranarbeiten & Baustellenlogistik“
- * werden angebunden, sobald diese Bereiche existieren. Bis dahin keine
- * leeren Referenz- oder News-Blöcke anzeigen.
+ * Verknüpfte News erscheinen auf dieser Seite nur, wenn ein veröffentlichter
+ * Beitrag `relatedServices` auf diesen Slug setzt. Ohne Beiträge bleibt der
+ * Block ausgeblendet.
  */
 export const craneServiceSlug = "mobiler-kranservice" as const;
 

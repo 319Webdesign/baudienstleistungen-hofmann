@@ -11,6 +11,7 @@ type CTASectionProps = {
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  footnote?: string;
 };
 
 export function CTASection({
@@ -21,6 +22,7 @@ export function CTASection({
   primaryLabel = "Projekt anfragen",
   secondaryHref = siteConfig.contact.phoneHref,
   secondaryLabel = "Jetzt anrufen",
+  footnote,
 }: CTASectionProps = {}) {
   const text =
     description ??
@@ -57,10 +59,15 @@ export function CTASection({
               {primaryLabel}
             </Button>
             <Button href={secondaryHref} size="lg" variant="white">
-              <Phone className="h-5 w-5" aria-hidden />
+              {secondaryHref.startsWith("tel:") ? (
+                <Phone className="h-5 w-5" aria-hidden />
+              ) : null}
               {secondaryLabel}
             </Button>
           </div>
+          {footnote ? (
+            <p className="mt-8 text-sm font-semibold tracking-wide text-white/80">{footnote}</p>
+          ) : null}
         </FadeIn>
       </div>
     </section>

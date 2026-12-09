@@ -3,7 +3,13 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { services } from "@/data/services";
 
-export function Footer() {
+type NavigationItem = (typeof siteConfig.navigation)[number];
+
+export function Footer({
+  navigation,
+}: {
+  navigation: readonly NavigationItem[];
+}) {
   const year = new Date().getFullYear();
 
   return (
@@ -24,7 +30,7 @@ export function Footer() {
             Navigation
           </h2>
           <ul className="mt-4 space-y-2">
-            {siteConfig.navigation.map((item) => (
+            {navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

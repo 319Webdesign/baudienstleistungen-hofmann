@@ -7,12 +7,19 @@ import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { cn, isNavItemActive } from "@/lib/utils";
 
+type NavigationItem = (typeof siteConfig.navigation)[number];
+
 type MobileNavigationProps = {
   open: boolean;
+  navigation: readonly NavigationItem[];
   onClose: () => void;
 };
 
-export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
+export function MobileNavigation({
+  open,
+  navigation,
+  onClose,
+}: MobileNavigationProps) {
   const pathname = usePathname();
 
   return (
@@ -42,11 +49,11 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
       >
         <div className="flex-1 overflow-y-auto px-6 py-8">
           <ul className="space-y-1">
-            {siteConfig.navigation.map((item) => {
+            {navigation.map((item) => {
               const active = isNavItemActive(
                 item.href,
                 pathname,
-                siteConfig.navigation.map((entry) => entry.href),
+                navigation.map((entry) => entry.href),
               );
               return (
                 <li key={item.href}>

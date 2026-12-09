@@ -104,6 +104,52 @@ export function buildFaqJsonLd(items: FAQItem[]) {
   };
 }
 
+export function absoluteAssetUrl(src: string): string {
+  if (/^https?:\/\//i.test(src)) return src;
+  const path = src.startsWith("/") ? src : `/${src}`;
+  return `${siteConfig.url}${path}`;
+}
+
+export function buildArticleJsonLd(article: {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  publishedAt: string;
+  updatedAt?: string;
+  author?: string;
+  section?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    image: [absoluteAssetUrl(article.image)],
+    datePublished: article.publishedAt,
+    ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
+    ...(article.author
+      ? { author: { "@type": "Person", name: article.author } }
+      : {}),
+    ...(article.section ? { articleSection: article.section } : {}),
+    inLanguage: "de-DE",
+    publisher: {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#business`,
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteAssetUrl("/bh-logo.png"),
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": article.url,
+    },
+  };
+}
+
 export function buildBreadcrumbJsonLd(
   items: Array<{ name: string; href: string }>,
 ) {
