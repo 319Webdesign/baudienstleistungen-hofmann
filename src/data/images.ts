@@ -15,6 +15,10 @@ export const images = {
     src: "/übermich-start.jpeg",
     alt: "Thomas Hofmann – Maurermeister und staatlich geprüfter Bautechniker",
   },
+  profile: {
+    src: "/thomas-hofmann.webp",
+    alt: "Thomas Hofmann – Maurermeister und staatlich geprüfter Bautechniker",
+  },
   services: {
     rohbau: {
       src: "/projekte/Projekt_Zoga_Bau_Rohbau/IMG_0793web.webp",
@@ -44,7 +48,7 @@ export const images = {
     },
     anbau: {
       src: "/projekte/Projekt_Abel_Rüsselsheim/IMG_1695web.webp",
-      alt: "Mobilfunkstandort Rüsselsheim – Rohbau",
+      alt: "Mobilfunkstandort Rüsselsheim – Betonplatte mit Leerrohr und Plattenbelag",
     },
     pflaster: {
       src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=80",

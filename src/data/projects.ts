@@ -194,7 +194,7 @@ export const projects: Project[] = [
     folder: "Projekt_Abel_Lippstadt",
     coverFile: "IMG_0284web.webp",
     category: "Mobilfunkfundamente",
-    filterCategories: ["Spezialprojekte", "Betonarbeiten", "Außenanlagen"],
+    filterCategories: ["Spezialprojekte", "Betonarbeiten"],
     description: "Belastbares Mobilfunkfundament mit Außenanlagen",
     longDescription:
       "Für den Neubau eines Mobilfunkstandortes in Lippstadt wurde durch Baudienstleistungen Hofmann das komplette Fundament einschließlich vorbereitender Erdarbeiten sowie der zugehörigen Infrastruktur hergestellt. Neben dem tragfähigen Stahlbetonfundament wurden die Leerrohre für die spätere Versorgung der Mobilfunkanlage verlegt, die Zuwegung hergestellt und ergänzende Außenanlagen fachgerecht ausgeführt.",
@@ -575,6 +575,9 @@ export const projects: Project[] = [
     title: "Projekt Zoga Bau – Rohbau",
     folder: "Projekt_Zoga_Bau_Rohbau",
     coverFile: "IMG_0793web.webp",
+    challengeFile: "DAA30556-4C1A-4D5C-B588-D273469D6BAAweb.webp",
+    midFiles: ["IMG_0788web.webp", "IMG_0841web.webp"],
+    resultFile: "082c7cf0-b75d-403e-8491-e892ea4d1673web.webp",
     category: "Rohbau",
     filterCategories: ["Rohbau"],
     premium: true,
@@ -1238,28 +1241,28 @@ export const projects: Project[] = [
     folder: "Projekt_Abel_Rüsselsheim",
     coverFile: "IMG_1695web.webp",
     category: "Mobilfunkfundamente",
-    filterCategories: ["Rohbau", "Betonarbeiten"],
+    filterCategories: ["Spezialprojekte"],
     description:
-      "Ausführung der Rohbauarbeiten vom Fundament bis zum Mauerwerk. Solide geplant und sauber umgesetzt.",
+      "Mobilfunkstandort mit Fundament, Leerrohren und Plattenbelag. Solide geplant und sauber umgesetzt.",
     longDescription:
-      "Beim Mobilfunkstandort Rüsselsheim standen Rohbau- und Fundamentarbeiten im Fokus. Von der Vorbereitung bis zur fertigen Ausführung wurde das Vorhaben solide geplant und sauber umgesetzt – passgenau für die technischen Anforderungen vor Ort und mit Blick auf eine belastbare, dauerhafte Lösung.",
+      "Beim Mobilfunkstandort Rüsselsheim standen Fundament- und Infrastrukturarbeiten im Fokus. Von der Vorbereitung bis zur fertigen Ausführung wurde das Vorhaben solide geplant und sauber umgesetzt – passgenau für die technischen Anforderungen vor Ort und mit Blick auf eine belastbare, dauerhafte Lösung.",
     image: {
       src: "/projekte/Projekt_Abel_Rüsselsheim/IMG_1695web.webp",
-      alt: "Mobilfunkstandort Rüsselsheim – Rohbau",
+      alt: "Mobilfunkstandort Rüsselsheim – Betonplatte mit Leerrohr und Plattenbelag",
     },
     href: "/projekte/abel-ruesselsheim",
     meta: {
       location: "Rüsselsheim",
       completion: "Abgeschlossen",
       duration: "nach Projektumfang",
-      service: "Rohbau & Fundamente",
+      service: "Spezialprojekt / Mobilfunkinfrastruktur",
     },
     challenge:
-      "Das Vorhaben erforderte eine solide Fundament- und Rohbauausführung unter technischen Vorgaben. Entscheidend waren eine saubere Vorbereitung, präzise Betonarbeiten und eine durchgängige Qualitätskontrolle.",
+      "Das Vorhaben erforderte eine solide Fundamentausführung unter technischen Vorgaben. Entscheidend waren eine saubere Vorbereitung, präzise Betonarbeiten und eine durchgängige Qualitätskontrolle.",
     challengePoints: [
       "Technische Anforderungen vor Ort",
       "Solide Fundamentierung",
-      "Saubere Rohbauausführung",
+      "Verlegung der Leerrohre",
     ],
     works: [
       {
@@ -1278,17 +1281,17 @@ export const projects: Project[] = [
         icon: "grid",
       },
       {
-        title: "Rohbau",
-        description: "Weiterführende Rohbauarbeiten bis zum geplanten Stand.",
+        title: "Leerrohre",
+        description: "Verlegung der Leerrohre für die technische Anbindung.",
         icon: "brick",
       },
     ],
     process: defaultProcess,
     result:
-      "Das Projekt wurde solide und sauber abgeschlossen. Fundament und Rohbau bilden eine belastbare Grundlage für die weiteren technischen und baulichen Schritte.",
+      "Das Projekt wurde solide und sauber abgeschlossen. Das Fundament bildet eine belastbare Grundlage für die weiteren technischen Schritte.",
     resultHighlights: [
       "Solide Fundamentierung",
-      "Saubere Rohbauqualität",
+      "Leerrohre und Plattenbelag fachgerecht hergestellt",
       "Klarer Projektabschluss",
     ],
     faqs: defaultTrustFaqs("Rüsselsheim und Umgebung", "Mobilfunkfundament"),
