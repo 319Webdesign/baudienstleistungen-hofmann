@@ -27,22 +27,23 @@ export function HeroSection() {
         aria-hidden
       />
 
-      <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-start px-4 pb-20 pt-10 sm:px-6 sm:pt-12 lg:px-8 lg:pt-14">
-        <Link
-          href="/ueber-mich"
-          className="mb-6 self-end rounded-full lg:absolute lg:right-8 lg:top-14 lg:mb-0"
-          aria-label="Über Thomas Hofmann"
-        >
-          <Image
-            src={images.profile.src}
-            alt=""
-            width={640}
-            height={640}
-            priority
-            sizes="(max-width: 640px) 112px, 160px"
-            className="size-28 rounded-full object-cover shadow-[0_10px_28px_rgba(0,0,0,0.28)] ring-[3px] ring-white sm:size-32 lg:size-40"
-          />
-        </Link>
+      <Link
+        href="/ueber-mich"
+        className="absolute right-3 top-5 z-10 rounded-full sm:right-5 sm:top-6 lg:right-8 lg:top-16"
+        aria-label="Über Thomas Hofmann"
+      >
+        <Image
+          src={images.profile.src}
+          alt=""
+          width={640}
+          height={640}
+          priority
+          sizes="(max-width: 640px) 128px, (max-width: 1024px) 160px, 208px"
+          className="size-32 rounded-full object-cover shadow-[0_10px_28px_rgba(0,0,0,0.28)] ring-[3px] ring-white sm:size-40 lg:size-52"
+        />
+      </Link>
+
+      <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-start px-4 pb-20 pt-44 sm:px-6 sm:pt-52 lg:px-8 lg:pt-14">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-light">
             Baudienstleistungen Hofmann
