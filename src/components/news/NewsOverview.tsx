@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { NewsCardModel } from "@/data/news-types";
+import { newsIndexPath } from "@/data/news-types";
 import { cn } from "@/lib/utils";
 import { FeaturedNews } from "@/components/news/FeaturedNews";
 import { NewsCard } from "@/components/news/NewsCard";
@@ -16,10 +17,28 @@ type NewsOverviewProps = {
   posts: NewsCardModel[];
   featuredId?: string;
   categories: NewsCategoryOption[];
+  initialCategory?: string;
 };
 
-export function NewsOverview({ posts, featuredId, categories }: NewsOverviewProps) {
-  const [active, setActive] = useState("alle");
+function resolveCategory(value: string | undefined, categories: NewsCategoryOption[]) {
+  if (value && categories.some((category) => category.id === value)) return value;
+  return "alle";
+}
+
+export function NewsOverview({
+  posts,
+  featuredId,
+  categories,
+  initialCategory,
+}: NewsOverviewProps) {
+  const [active, setActive] = useState(() => resolveCategory(initialCategory, categories));
+
+  const selectCategory = (id: string) => {
+    const next = resolveCategory(id === "alle" ? undefined : id, categories);
+    setActive(next);
+    const url = next === "alle" ? newsIndexPath : `${newsIndexPath}?kategorie=${next}`;
+    window.history.replaceState(null, "", url);
+  };
   const showFilters = categories.length >= 2;
 
   const featured = useMemo(
@@ -59,14 +78,14 @@ export function NewsOverview({ posts, featuredId, categories }: NewsOverviewProp
 
             {showFilters ? (
               <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Neuigkeiten filtern">
-                <FilterButton active={active === "alle"} onClick={() => setActive("alle")}>
+                <FilterButton active={active === "alle"} onClick={() => selectCategory("alle")}>
                   Alle Beiträge
                 </FilterButton>
                 {categories.map((category) => (
                   <FilterButton
                     key={category.id}
                     active={active === category.id}
-                    onClick={() => setActive(category.id)}
+                    onClick={() => selectCategory(category.id)}
                   >
                     {category.label}
                   </FilterButton>

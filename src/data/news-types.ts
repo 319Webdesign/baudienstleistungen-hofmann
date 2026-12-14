@@ -11,11 +11,20 @@ export const newsCategories = [
   { id: "neue-leistungen", label: "Neue Leistungen" },
   { id: "baustellen-projekte", label: "Baustellen & Projekte" },
   { id: "unternehmen", label: "Unternehmen" },
+  {
+    id: "baustellenalltag",
+    label: "Baustellenalltag",
+    description:
+      "Persönliche Einblicke, besondere Momente und humorvolle Geschichten aus unserem täglichen Baustellenalltag.",
+  },
 ] as const;
 
 export type NewsCategoryId = (typeof newsCategories)[number]["id"];
 
 export type NewsStatus = "draft" | "published";
+
+/** Fachbeiträge nutzen das Standardlayout. Persönliche Geschichten die Variante `story`. */
+export type NewsLayoutVariant = "story";
 
 export type NewsImage = {
   src: string;
@@ -23,6 +32,8 @@ export type NewsImage = {
   caption?: string;
   width?: number;
   height?: number;
+  /** Fokus, wenn das Bild beschnitten wird. `bottom` hält Ladefläche und Werkzeug im Bild. */
+  focus?: "center" | "bottom";
 };
 
 export type NewsMediaItem =
@@ -127,6 +138,15 @@ export type NewsArticle = {
   updatedAt?: string;
   status: NewsStatus;
   featured?: boolean;
+  /**
+   * `story`: kompakte redaktionelle Geschichte ohne Kennzahlen und Verkaufsflächen.
+   * Ohne Angabe bleibt das fachliche Beitrags-Layout.
+   */
+  layoutVariant?: NewsLayoutVariant;
+  /** Optionale Zeile unter der H1, vor allem für persönliche Beiträge. */
+  subtitle?: string;
+  /** Schlusstext unter einer Story, zum Beispiel der Unternehmensslogan. */
+  slogan?: string;
   /** Nur setzen, wenn eine konkrete Person genannt werden soll. */
   author?: string;
   cover: NewsImage;

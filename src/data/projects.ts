@@ -23,6 +23,7 @@ export type ProjectFilter =
 
 export type ProjectSlug =
   | "abel-lippstadt"
+  | "schueler-spachbruecken"
   | "keisner"
   | "abriss-keisner"
   | "abriss-zoga-bau"
@@ -273,6 +274,97 @@ export const projects: Project[] = [
     quote:
       "Bei Mobilfunkfundamenten zählt Maßgenauigkeit – bereits kleinste Abweichungen können sich auf die spätere Mastmontage auswirken.",
     faqs: defaultTrustFaqs("Lippstadt und Umgebung", "Mobilfunkfundament"),
+  },
+  {
+    id: "schueler-spachbruecken",
+    slug: "schueler-spachbruecken",
+    title: "Projekt Schüler",
+    folder: "Projekt_Schueler",
+    coverFile: "stahltraeger-brandschutz.jpeg",
+    challengeFile: "husqvarna-k4000-wandschnitt.jpeg",
+    midFiles: ["wanddurchbruch-gegenseite.jpeg", "wandoeffnung-stahltraeger.jpeg"],
+    resultFile: "wandoeffnung-stahltraeger.jpeg",
+    category: "Umbau & Sanierung",
+    filterCategories: ["Umbau & Sanierung"],
+    description:
+      "Präzise Wanddurchbrüche und Stahlträgereinbau HEA 140 im Bestand – mit erstem Einsatz der Husqvarna K 4000 in Reinheim-Spachbrücken.",
+    longDescription:
+      "Beim Bauvorhaben Schüler in Reinheim-Spachbrücken, dem Heimatdorf von Thomas Hofmann, wurde eine großzügige Wandöffnung im vorhandenen Mauerwerk hergestellt. Die Räume wurden miteinander verbunden, die Lasten mit einem Stahlträger HEA 140 abgefangen und der Träger anschließend mit einer Brandschutzverkleidung versehen. Erstmals kam dabei die elektrisch betriebene Husqvarna K 4000 zum Einsatz.",
+    image: {
+      src: "/projekte/Projekt_Schueler/stahltraeger-brandschutz.jpeg",
+      alt: "Projekt Schüler – Stahlträger mit Brandschutzverkleidung über der neuen Wandöffnung in Reinheim-Spachbrücken",
+    },
+    href: "/projekte/schueler-spachbruecken",
+    meta: {
+      location: "Reinheim-Spachbrücken",
+      completion: "Abgeschlossen",
+      service: "Umbau & Sanierung",
+    },
+    challenge:
+      "Die bestehenden Räume sollten verbunden werden, ohne die tragende Konstruktion im Gebäude zu gefährden. Der Wanddurchbruch musste präzise geschnitten, das Mauerwerk kontrolliert zurückgebaut und die Öffnung mit einem Stahlträger dauerhaft abgefangen werden.",
+    challengePoints: [
+      "Eingriff in vorhandenes Mauerwerk im bewohnten Bestand",
+      "Saubere Schnittkanten für den gezielten Rückbau",
+      "Lastabtragung über einen Stahlträger HEA 140 mit Brandschutzverkleidung",
+    ],
+    works: [
+      {
+        title: "Diamanttrennarbeiten",
+        description:
+          "Mit der Husqvarna K 4000 wurde das Mauerwerk von einer Wandseite aus durchtrennt – mit geradlinigen Schnittkanten und wassergebundener Staubreduzierung.",
+        icon: "settings",
+      },
+      {
+        title: "Wanddurchbruch",
+        description:
+          "Die Wandöffnung wurde kontrolliert zurückgebaut, damit die angrenzenden Räume miteinander verbunden werden konnten.",
+        icon: "hammer",
+      },
+      {
+        title: "Stahlträgereinbau",
+        description:
+          "Ein Stahlträger HEA 140 fängt die Lasten im Bereich der neu geschaffenen Wandöffnung ab.",
+        icon: "building",
+      },
+      {
+        title: "Brandschutzverkleidung",
+        description:
+          "Der eingebaute Stahlträger erhielt abschließend eine Brandschutzverkleidung.",
+        icon: "check",
+      },
+    ],
+    process: [
+      {
+        title: "Schnitt",
+        description:
+          "Die Husqvarna K 4000 schnitt das vorhandene Mauerwerk präzise und von einer Seite aus durch.",
+      },
+      {
+        title: "Rückbau",
+        description:
+          "Entlang der Schnittkanten wurde die Wandöffnung kontrolliert geöffnet und das Mauerwerk zurückgebaut.",
+      },
+      {
+        title: "Stahlträgereinbau",
+        description:
+          "Der Stahlträger HEA 140 wurde eingesetzt und übernimmt die Lasten der neuen Öffnung.",
+      },
+      {
+        title: "Brandschutz",
+        description:
+          "Zum Abschluss erhielt der Stahlträger eine Brandschutzverkleidung.",
+      },
+    ],
+    result:
+      "Die neue Wandöffnung verbindet die bestehenden Räume. Der Stahlträger HEA 140 sitzt mit Brandschutzverkleidung, und der erste Einsatz der Husqvarna K 4000 hat saubere, geradlinige Schnittkanten geliefert.",
+    resultHighlights: [
+      "Wandöffnung im Bestand",
+      "Stahlträger HEA 140 mit Brandschutzverkleidung",
+      "Erster Praxiseinsatz der Husqvarna K 4000",
+    ],
+    quote:
+      "Schneiden. Öffnen. Abfangen. Im Bestand zählen präzise Schnitte, kontrollierter Rückbau und ein fachgerechter Stahlträgereinbau.",
+    faqs: defaultTrustFaqs("Reinheim, den Landkreis Darmstadt-Dieburg und die Region", "Umbau"),
   },
   {
     id: "keisner",
@@ -1399,6 +1491,7 @@ export const projects: Project[] = [
 
 /** Reihenfolge innerhalb der Premium- bzw. Standard-Gruppe */
 const projectDisplayOrder: ProjectSlug[] = [
+  "schueler-spachbruecken",
   "zoga-bau",
   "diel-georgenhausen",
   "urban-gross-biberau",

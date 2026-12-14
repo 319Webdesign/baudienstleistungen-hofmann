@@ -23,7 +23,7 @@ export function HomeNewsTile({ post, index = 0 }: HomeNewsTileProps) {
           alt={post.cover.alt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-center"
+          className={`object-cover ${post.cover.focus === "bottom" ? "object-bottom" : "object-center"}`}
         />
         <div className="absolute inset-x-0 top-0 h-1.5 bg-orange" aria-hidden />
         <div

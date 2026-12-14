@@ -8,6 +8,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CTASection } from "@/components/sections/CTASection";
+import { BaustellenalltagSection } from "@/components/news/BaustellenalltagSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
@@ -127,6 +128,7 @@ export default function UeberMichPage() {
         </div>
       </section>
 
+      <BaustellenalltagSection />
       <CTASection />
     </>
   );

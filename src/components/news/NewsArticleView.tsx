@@ -8,6 +8,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { NewsBody } from "@/components/news/NewsBody";
 import { NewsOpening } from "@/components/news/NewsOpening";
+import { NewsStoryView } from "@/components/news/NewsStoryView";
 import { NewsTeaserGrid } from "@/components/news/NewsTeaserGrid";
 import { RelatedServices } from "@/components/news/RelatedServices";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -36,6 +37,10 @@ export function NewsArticleView({
   const showUpdated = Boolean(article.updatedAt && article.updatedAt !== article.publishedAt);
   const hasServiceBand = article.blocks.some((block) => block.type === "serviceBand");
   const hasServiceLinks = article.blocks.some((block) => block.type === "links");
+
+  if (article.layoutVariant === "story") {
+    return <NewsStoryView article={article} related={related} />;
+  }
 
   return (
     <>

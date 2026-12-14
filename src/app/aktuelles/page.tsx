@@ -13,6 +13,10 @@ import { CTASection } from "@/components/sections/CTASection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
+type AktuellesPageProps = {
+  searchParams: Promise<{ kategorie?: string | string[] }>;
+};
+
 const description =
   "Entdecken Sie aktuelle Entwicklungen bei Baudienstleistungen Hofmann. Von neuen Maschinen und Fahrzeugen über die Erweiterung unseres Leistungsangebots bis hin zu interessanten Baustellen und Einblicken in unsere tägliche Arbeit.";
 
@@ -40,11 +44,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AktuellesPage() {
+export default async function AktuellesPage({ searchParams }: AktuellesPageProps) {
+  const params = await searchParams;
+  const requested = Array.isArray(params.kategorie) ? params.kategorie[0] : params.kategorie;
   const posts = await getPublishedNews();
   const featured = selectFeaturedNews(posts);
   const used = new Set(posts.map((post) => post.category));
   const categories = newsCategories.filter((category) => used.has(category.id));
+  const initialCategory = categories.some((category) => category.id === requested)
+    ? requested
+    : undefined;
 
   return (
     <>
@@ -73,6 +82,7 @@ export default async function AktuellesPage() {
             id: category.id,
             label: category.label,
           }))}
+          initialCategory={initialCategory}
         />
       ) : (
         <section className="bg-white py-16 sm:py-20">

@@ -22,7 +22,9 @@ export function NewsCard({ post, index = 0 }: NewsCardProps) {
             alt={post.cover.alt}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
+              post.cover.focus === "bottom" ? "object-bottom" : ""
+            }`}
           />
         </div>
         <div className="flex flex-1 flex-col p-5 sm:p-6">

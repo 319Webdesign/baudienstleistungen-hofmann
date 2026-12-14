@@ -6,6 +6,7 @@ import {
   getCategoryLabel,
   newsCategories,
   type NewsArticle,
+  type NewsCategoryId,
   type NewsContentBlock,
   type NewsMediaItem,
 } from "@/data/news-types";
@@ -30,6 +31,9 @@ import { siteConfig } from "@/lib/siteConfig";
  * Im Production-Build ist diese Vorschau abgeschaltet.
  *
  * Kategorien erweitern: Eintrag in `newsCategories` (`news-types.ts`) ergänzen.
+ * Persönliche Geschichte: `category: "baustellenalltag"` und `layoutVariant: "story"`.
+ * Der neueste veröffentlichte Baustellenalltag-Beitrag erscheint automatisch auf „Über mich“.
+ * Kategoriefilter: `/aktuelles?kategorie=baustellenalltag`
  * Leistungen verknüpfen: Slug aus `services.ts`, z. B. `"mobiler-kranservice"`.
  * Projekte verknüpfen: Slug aus `projects.ts`.
  * Externe Video- oder Social-Embeds sind nicht vorgesehen.
@@ -37,6 +41,12 @@ import { siteConfig } from "@/lib/siteConfig";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const beastImage = {
+  width: 1536,
+  height: 2048,
+  focus: "bottom",
+} as const;
 
 const craneJobImage = {
   width: 1200,
@@ -93,7 +103,7 @@ export const newsArticles: NewsArticle[] = [
       ...jobImage,
     },
     relatedServices: ["umbau-sanierung"],
-    relatedProjects: [],
+    relatedProjects: ["schueler-spachbruecken"],
     opening: {
       headline: "Schneiden. Öffnen. Abfangen.",
       stat: {
@@ -183,6 +193,62 @@ export const newsArticles: NewsArticle[] = [
         primaryLabel: "Projekt anfragen",
         primaryHref: "/kontakt",
         slogan: "BD Hofmann – Bauen. Sanieren. Gestalten.",
+      },
+    ],
+  },
+  {
+    id: "feierabend-tetris-2026",
+    slug: "wenn-der-feierabend-ruft",
+    title: "Wenn der Feierabend ruft – Tetris für Handwerker",
+    excerpt:
+      "Feierabend auf der Baustelle: Unser Ford Ranger „The Beast“ zeigt, dass auch das Zusammenpacken der Werkzeuge eine handwerkliche Herausforderung sein kann.",
+    lead: "Auch die schönste Baustelle muss irgendwann aufgeräumt werden.",
+    category: "baustellenalltag",
+    publishedAt: "2026-12-14",
+    status: "published",
+    layoutVariant: "story",
+    slogan: "BD Hofmann – Bauen. Sanieren. Gestalten.",
+    cover: {
+      src: "/aktuelles/wenn-der-feierabend-ruft/ford-ranger-the-beast-baustellenalltag.webp",
+      alt: "Ford Ranger von Baudienstleistungen Hofmann mit Werkzeugen und Maschinen nach einem Baustelleneinsatz.",
+      caption: "The Beast – bereit für den Feierabend.",
+      ...beastImage,
+    },
+    seoTitle: "Wenn der Feierabend ruft – Baustellenalltag | BD Hofmann",
+    seoTitleAbsolute: true,
+    seoDescription:
+      "Tetris für Handwerker: Ein humorvoller Einblick in den Baustellenalltag von Baudienstleistungen Hofmann und unseren Ford Ranger „The Beast“.",
+    ogImage: {
+      src: "/aktuelles/wenn-der-feierabend-ruft/ford-ranger-the-beast-baustellenalltag.webp",
+      alt: "Ford Ranger von Baudienstleistungen Hofmann mit Werkzeugen und Maschinen nach einem Baustelleneinsatz.",
+      ...beastImage,
+    },
+    relatedServices: [],
+    relatedProjects: [],
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Auch die schönste Baustelle muss irgendwann aufgeräumt werden. Dabei stellt man manchmal fest, wie viele Maschinen man eigentlich für ein einziges Bauvorhaben benötigt.",
+      },
+      {
+        type: "paragraph",
+        text: "Unser Ford Ranger, liebevoll „The Beast“ genannt, durfte wieder einmal zeigen, was in ihm steckt.",
+      },
+      {
+        type: "paragraph",
+        text: "Zum Glück war der Heimweg überschaubar – einmal die Straße hoch.",
+      },
+      {
+        type: "paragraph",
+        text: "Was aussieht wie ein fortgeschrittenes Tetris-Spiel für Handwerker, ist das Ergebnis eines erfolgreichen Arbeitseinsatzes.",
+      },
+      {
+        type: "quote",
+        text: "Wir nehmen unsere Arbeit sehr ernst – uns selbst zum Glück nicht immer ganz so sehr.",
+      },
+      {
+        type: "paragraph",
+        text: "Denn neben handwerklicher Qualität, Zuverlässigkeit und Leidenschaft für den Bau darf eines nicht fehlen: eine ordentliche Portion Humor!",
       },
     ],
   },
@@ -502,6 +568,13 @@ export async function getPublishedNewsBySlug(
 ): Promise<NewsArticle | undefined> {
   const articles = await getPublishedNews();
   return articles.find((article) => article.slug === slug);
+}
+
+export async function getLatestPublishedNewsByCategory(
+  category: NewsCategoryId,
+): Promise<NewsArticle | undefined> {
+  const articles = await getPublishedNews();
+  return articles.find((article) => article.category === category);
 }
 
 export async function getPublishedNewsForService(
