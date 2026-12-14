@@ -43,7 +43,149 @@ const craneJobImage = {
   height: 1600,
 } as const;
 
+const jobImage = {
+  width: 1200,
+  height: 1600,
+} as const;
+
+const openingImage = {
+  width: 1536,
+  height: 2048,
+} as const;
+
+const claddingImage = {
+  width: 2048,
+  height: 1536,
+} as const;
+
+const jobVideo = {
+  width: 480,
+  height: 848,
+} as const;
+
+const jobMedia = "/aktuelles/wanddurchbrueche-stahltraeger-reinheim-spachbruecken";
+
 export const newsArticles: NewsArticle[] = [
+  {
+    id: "wanddurchbrueche-stahltraeger-reinheim-2026",
+    slug: "wanddurchbrueche-stahltraeger-reinheim-spachbruecken",
+    title:
+      "Präzise Wanddurchbrüche und Stahlträgereinbau – erfolgreicher Praxiseinsatz in Reinheim-Spachbrücken",
+    excerpt:
+      "Beim Bauvorhaben Schüler in Reinheim-Spachbrücken, dem Heimatdorf unseres Firmeninhabers Thomas Hofmann, konnten wir ein weiteres interessantes Projekt im Bereich Umbau und Sanierung im Bestand erfolgreich realisieren.",
+    lead: "Beim Bauvorhaben Schüler in Reinheim-Spachbrücken, dem Heimatdorf unseres Firmeninhabers Thomas Hofmann, konnten wir ein weiteres interessantes Projekt im Bereich Umbau und Sanierung im Bestand erfolgreich realisieren.\n\nNeben der handwerklichen Ausführung stand bei diesem Bauvorhaben insbesondere der erstmalige Einsatz unserer neuen Diamanttrenntechnik im Mittelpunkt.",
+    category: "baustellen-projekte",
+    publishedAt: "2026-12-14",
+    status: "published",
+    featured: true,
+    cover: {
+      src: `${jobMedia}/husqvarna-k4000-wandschnitt.jpeg`,
+      alt: "Fachkraft von Baudienstleistungen Hofmann schneidet mit einer roten Husqvarna-Diamanttrennmaschine eine Innenwand. Unter der Schnittstelle steht ein blauer Eimer.",
+      ...jobImage,
+    },
+    seoTitle: "Wanddurchbrüche und Stahlträger in Reinheim-Spachbrücken – BD Hofmann",
+    seoTitleAbsolute: true,
+    seoDescription:
+      "Bauvorhaben Schüler in Reinheim-Spachbrücken: Wanddurchbrüche, Stahlträger HEA 140 mit Brandschutzverkleidung und erster Einsatz der Husqvarna K 4000.",
+    ogImage: {
+      src: `${jobMedia}/husqvarna-k4000-wandschnitt.jpeg`,
+      alt: "Fachkraft von Baudienstleistungen Hofmann schneidet mit einer roten Husqvarna-Diamanttrennmaschine eine Innenwand. Unter der Schnittstelle steht ein blauer Eimer.",
+      ...jobImage,
+    },
+    relatedServices: ["umbau-sanierung"],
+    relatedProjects: [],
+    opening: {
+      headline: "Schneiden. Öffnen. Abfangen.",
+      stat: {
+        value: "HEA 140",
+        text: "Stahlträger mit anschließender Brandschutzverkleidung zur Aufnahme der Lasten im Bereich der neu geschaffenen Wandöffnung.",
+      },
+      summary: "Präzise Schnittführung. Kontrollierter Rückbau. Fachgerechter Stahlträgereinbau.",
+    },
+    blocks: [
+      {
+        type: "imageText",
+        eyebrow: "Der Praxiseinsatz",
+        title: "Neue Raumgestaltung durch bauliche Veränderungen im Bestand",
+        src: `${jobMedia}/wandoeffnung-stahltraeger.jpeg`,
+        alt: "Neue Wandöffnung im Mauerwerk mit Stahlträger unter der Betondecke. Der angrenzende Raum ist mit Folie abgehängt, rechts führt eine Terrassentür nach draußen.",
+        caption: "Neue Wandöffnung mit eingebautem Stahlträger.",
+        width: openingImage.width,
+        height: openingImage.height,
+        imagePosition: "right",
+        text: "Im Rahmen der Umbaumaßnahme wurde eine großzügige Wandöffnung im vorhandenen Mauerwerk hergestellt. Ziel war es, die bestehenden Räumlichkeiten miteinander zu verbinden und dadurch neue Möglichkeiten der Wohnraumgestaltung zu schaffen.\n\nDie vorhandene Wandkonstruktion wurde gezielt zurückgebaut und durch den Einbau eines Stahlträgers HEA 140 konstruktiv abgefangen. Abschließend erhielt der Stahlträger eine Brandschutzverkleidung.\n\nGerade bei Eingriffen in bestehende Gebäudestrukturen sind handwerkliche Erfahrung, technisches Verständnis und eine präzise Arbeitsweise von besonderer Bedeutung.",
+      },
+      {
+        type: "image",
+        src: `${jobMedia}/stahltraeger-brandschutz.jpeg`,
+        alt: "Stahlträger unter einer Betondecke mit heller Brandschutzverkleidung. Seitlich verlaufen Elektroleitungen am Mauerwerk, darunter hängt Schutzfolie.",
+        caption: "Stahlträger HEA 140 mit Brandschutzverkleidung.",
+        ...claddingImage,
+      },
+      {
+        type: "image",
+        src: `${jobMedia}/wanddurchbruch-gegenseite.jpeg`,
+        alt: "Fachkraft mit rotem Schutzhelm blickt durch eine frisch hergestellte Öffnung in einer Innenwand aus Betonsteinen.",
+        caption: "Blick durch die geschnittene Wandöffnung.",
+        ...jobImage,
+      },
+      {
+        type: "section",
+        eyebrow: "Neue Technik im Einsatz",
+        title: "Husqvarna K 4000 – mehr Präzision beim Bauen im Bestand",
+        text: "Ein besonderes Highlight dieses Bauvorhabens war der erstmalige Einsatz unserer neuen elektrisch betriebenen Husqvarna K 4000.\n\nMit dieser leistungsstarken Diamanttrennmaschine war es uns bei diesem Projekt erstmals möglich, das vorhandene Mauerwerk vollständig von einer Wandseite aus zu durchtrennen.\n\nDas Ergebnis sind außergewöhnlich saubere und geradlinige Schnittkanten, die einen gezielten Rückbau des Mauerwerks ermöglichen und den Aufwand für anschließende Nacharbeiten reduzieren können.\n\nInsbesondere bei Umbau- und Sanierungsarbeiten innerhalb bestehender Wohngebäude bietet diese Technik entscheidende Vorteile:",
+        items: [
+          "Präzise und saubere Schnittführung",
+          "Einseitiges Durchtrennen geeigneter Wandquerschnitte",
+          "Kontrollierter Rückbau vorhandener Bauteile",
+          "Reduzierung von Erschütterungen gegenüber rein stemmenden Verfahren",
+          "Wassergebundene Staubreduzierung",
+          "Geringerer Aufwand bei nachfolgenden Arbeiten",
+        ],
+        closing:
+          "Mit der Anschaffung dieser Maschine erweitern wir gezielt unsere technischen Möglichkeiten im Bereich Wanddurchbrüche, Mauerwerkstrennarbeiten und kontrollierter Rückbau.",
+      },
+      {
+        type: "video",
+        src: `${jobMedia}/husqvarna-k4000-einsatz.mp4`,
+        poster: `${jobMedia}/husqvarna-k4000-einsatz-poster.jpg`,
+        alt: "Fachkraft von Baudienstleistungen Hofmann führt mit der Husqvarna K 4000 einen senkrechten Schnitt in einer Innenwand. Eine Führungsschiene liegt an der Wand, darunter steht ein blauer Eimer.",
+        caption: "Senkrechter Schnitt mit der Husqvarna K 4000.",
+        ...jobVideo,
+      },
+      {
+        type: "section",
+        eyebrow: "Handwerk trifft moderne Technik",
+        title: "Kontinuierliche Weiterentwicklung für unsere Kunden",
+        text: "Bei Baudienstleistungen Hofmann investieren wir kontinuierlich in moderne Maschinen und professionelle Ausrüstung, um auch anspruchsvolle Aufgaben im Gebäudebestand effizient und mit hoher handwerklicher Qualität ausführen zu können.\n\nDabei verbinden wir die langjährige Erfahrung eines Maurer- und Stahlbetonbaumeisters und Bautechnikers mit leistungsfähiger, zeitgemäßer Baustellentechnik.",
+      },
+      {
+        type: "section",
+        eyebrow: "Unsere Leistungen im Bereich Bauen im Bestand",
+        title: "Wir schaffen Raum für neue Möglichkeiten.",
+        text: "Ob offene Wohnbereiche, größere Türöffnungen oder individuelle Veränderungen bestehender Raumstrukturen – wir unterstützen Sie bei der Umsetzung Ihrer baulichen Vorstellungen.",
+        items: [
+          "Wanddurchbrüche in tragendem und nicht tragendem Mauerwerk",
+          "Herstellung und Vergrößerung von Tür- und Fensteröffnungen",
+          "Einbau von Stahlträgern und Stahlstützen nach statischen Vorgaben",
+          "Brandschutzverkleidungen von Stahlkonstruktionen",
+          "Diamanttrennarbeiten",
+          "Kontrollierte Abbruch- und Rückbauarbeiten",
+          "Umbau- und Sanierungsarbeiten im Gebäudebestand",
+        ],
+        closing:
+          "Wir freuen uns auf weitere spannende Projekte in Reinheim, im Landkreis Darmstadt-Dieburg und der gesamten Region.",
+      },
+      {
+        type: "serviceBand",
+        title: "Sie planen einen Wanddurchbruch oder eine bauliche Veränderung in Ihrem Gebäude?",
+        text: "Sprechen Sie uns an.",
+        primaryLabel: "Projekt anfragen",
+        primaryHref: "/kontakt",
+        slogan: "BD Hofmann – Bauen. Sanieren. Gestalten.",
+      },
+    ],
+  },
   {
     id: "kranservice-mobilfunkbaustelle-2026",
     slug: "mobiler-kranservice-mobilfunkbaustelle",
@@ -55,7 +197,6 @@ export const newsArticles: NewsArticle[] = [
     // Einpflegedatum nach Lieferung der Originalfotos. Vor dem Livegang bei Bedarf anpassen.
     publishedAt: "2026-12-09",
     status: "published",
-    featured: true,
     cover: {
       src: "/aktuelles/mobiler-kranservice-mobilfunkbaustelle/fassi-f40-kranservice-mobilfunkbaustelle-01.webp",
       alt: "Fassi-Ladekran hebt ein mit Gurten gesichertes Betonfundament über die Ladefläche eines Pick-ups. Daneben steht der Anhänger von Baudienstleistungen Hofmann, im Vordergrund liegt ein weiteres Betonfundament.",

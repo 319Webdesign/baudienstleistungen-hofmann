@@ -66,7 +66,16 @@ function Block({ block }: { block: NewsContentBlock }) {
         </div>
       );
     }
-    case "section":
+    case "section": {
+      const paragraphs = block.text
+        .split(/\n\n+/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean);
+      const closing = (block.closing ?? "")
+        .split(/\n\n+/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean);
+      const items = block.items?.map((item) => item.trim()).filter(Boolean) ?? [];
       return (
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -76,25 +85,53 @@ function Block({ block }: { block: NewsContentBlock }) {
                 {block.title}
               </h2>
               <span className="mt-3 block h-0.5 w-10 bg-orange" aria-hidden />
-              <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">{block.text}</p>
+              <div className="mt-4 space-y-4">
+                {paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-ink sm:text-lg">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              {items.length > 0 ? (
+                <ul className="mt-5 space-y-2.5">
+                  {items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-base leading-relaxed text-ink sm:text-lg">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-orange" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {closing.length > 0 ? (
+                <div className="mt-5 space-y-4">
+                  {closing.map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-ink sm:text-lg">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
       );
-    case "image":
+    }
+    case "image": {
+      const portrait = Boolean(block.width && block.height && block.height > block.width);
       return (
-        <figure>
+        <figure className={portrait ? "mx-auto w-fit max-w-full" : undefined}>
           <Image
             src={block.src}
             alt={block.alt}
             width={block.width ?? 1600}
             height={block.height ?? 1067}
-            sizes="(max-width: 768px) 100vw, 48rem"
-            className="h-auto w-full"
+            sizes={portrait ? "(max-width: 768px) 100vw, 28rem" : "(max-width: 768px) 100vw, 48rem"}
+            className={portrait ? "h-auto max-h-[40rem] w-auto max-w-full" : "h-auto w-full"}
           />
           <Caption text={block.caption} />
         </figure>
       );
+    }
     case "imageText": {
       const imageRight = block.imagePosition === "right";
       const editorial = Boolean(block.eyebrow || block.title || block.features?.length);
@@ -150,22 +187,28 @@ function Block({ block }: { block: NewsContentBlock }) {
     }
     case "gallery":
       return <NewsGallery items={block.items} />;
-    case "video":
+    case "video": {
+      const portrait = Boolean(block.width && block.height && block.height > block.width);
       return (
-        <figure>
+        <figure className={portrait ? "mx-auto w-fit max-w-full" : undefined}>
           <video
             controls
             playsInline
-            preload="none"
+            preload="metadata"
             poster={block.poster}
             aria-label={block.alt}
-            className="aspect-video w-full bg-primary object-cover"
+            className={
+              portrait
+                ? "h-auto max-h-[40rem] w-auto max-w-full bg-primary"
+                : "aspect-video w-full bg-primary object-cover"
+            }
           >
-            <source src={block.src} />
+            <source src={block.src} type="video/mp4" />
           </video>
           <Caption text={block.caption} />
         </figure>
       );
+    }
     case "list": {
       const ListTag = block.ordered ? "ol" : "ul";
       return (

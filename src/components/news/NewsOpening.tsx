@@ -53,9 +53,20 @@ export function NewsOpening({ article }: NewsOpeningProps) {
           {headline ? (
             <h2 className="text-2xl font-bold leading-tight text-primary sm:text-3xl">{headline}</h2>
           ) : null}
-          {intro ? (
-            <p className={`text-lg leading-relaxed text-ink ${headline ? "mt-4" : ""}`}>{intro}</p>
-          ) : null}
+          {intro
+            ? intro
+                .split(/\n\n+/)
+                .map((paragraph) => paragraph.trim())
+                .filter(Boolean)
+                .map((paragraph, index) => (
+                  <p
+                    key={paragraph.slice(0, 32)}
+                    className={`text-lg leading-relaxed text-ink ${headline || index > 0 ? "mt-4" : ""}`}
+                  >
+                    {paragraph}
+                  </p>
+                ))
+            : null}
           {stat ? (
             <>
               {headline || intro ? <hr className="my-6 border-primary/15 sm:my-7" /> : null}

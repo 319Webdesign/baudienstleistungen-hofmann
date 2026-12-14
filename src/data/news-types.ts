@@ -59,7 +59,11 @@ export type NewsContentBlock =
       type: "section";
       eyebrow?: string;
       title: string;
+      /** Mehrere Absätze mit einer Leerzeile trennen. */
       text: string;
+      items?: string[];
+      /** Absätze nach der Liste, ebenfalls mit Leerzeile trennbar. */
+      closing?: string;
     }
   | ({ type: "image" } & NewsImage)
   | ({
@@ -77,6 +81,8 @@ export type NewsContentBlock =
       alt: string;
       caption?: string;
       poster?: string;
+      width?: number;
+      height?: number;
     }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "specs"; title?: string; rows: NewsSpecRow[] }
