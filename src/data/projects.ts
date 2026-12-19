@@ -97,6 +97,8 @@ export type Project = {
   /** Hochformatige Projektfotos vollständig zeigen, ohne den Bildaufbau zu ändern */
   portraitMedia?: boolean;
   category: ProjectCategory;
+  /** Sichtbare Kategorie-Labels auf Karte und Projektseite */
+  categoryLabels?: string[];
   filterCategories: ProjectFilter[];
   description: string;
   longDescription: string;
@@ -254,7 +256,8 @@ export const projects: Project[] = [
         "Fertiggestellte Stahlbetonbodenplatte als Grundlage für den Gartenpool",
     },
     category: "Betonarbeiten",
-    filterCategories: ["Spezialprojekte", "Betonarbeiten"],
+    categoryLabels: ["Betonarbeiten", "Spezialprojekte"],
+    filterCategories: ["Betonarbeiten", "Spezialprojekte"],
     description:
       "Herstellung einer bewehrten Betonbodenplatte für einen privaten Pool. Von der Vorbereitung des Fundaments über die Bewehrung bis zur Betonage stand die präzise Ausführung im Mittelpunkt.",
     longDescription:
@@ -1709,6 +1712,12 @@ export function getOrderedProjects(list: Project[] = projects): Project[] {
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+export function getProjectCategoryLabels(project: Project): string[] {
+  return project.categoryLabels?.length
+    ? project.categoryLabels
+    : [project.category];
 }
 
 export function getProjectsByFilter(

@@ -10,7 +10,7 @@ import {
   HardHat,
   FileCheck,
 } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { getProjectCategoryLabels, type Project } from "@/data/projects";
 import type { GalleryMedia } from "@/data/images";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
@@ -154,7 +154,7 @@ export function ProjectCaseStudy({
           <div className="grid min-w-0 gap-12 lg:grid-cols-[0.95fr_1.15fr] lg:items-start">
             <FadeIn direction="from-center-left" className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">
-                {project.category}
+                {getProjectCategoryLabels(project).join(" · ")}
               </p>
               <h1 className="mt-4 text-3xl font-bold leading-tight text-primary sm:text-4xl lg:text-[2.75rem]">
                 {project.title}

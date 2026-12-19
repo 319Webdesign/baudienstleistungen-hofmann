@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { getProjectCategoryLabels, type Project } from "@/data/projects";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 type ProjectCardProps = {
@@ -30,9 +30,16 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-anthracite/50 to-transparent opacity-80" />
-          <span className="absolute left-4 top-4 rounded-md bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-anthracite">
-            {project.category}
-          </span>
+          <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] flex-wrap gap-2">
+            {getProjectCategoryLabels(project).map((label) => (
+              <span
+                key={label}
+                className="rounded-md bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-anthracite"
+              >
+                {label}
+              </span>
+            ))}
+          </div>
           {project.premium ? (
             <span className="absolute right-4 top-4 rounded-md bg-orange px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-sm">
               Premium
