@@ -42,6 +42,10 @@ export function loadProjectGallery(
   altPrefix: string,
   preferredCover?: string,
   fallback?: ImageAsset,
+  options?: {
+    order?: string[];
+    alts?: Record<string, string>;
+  },
 ): GalleryMedia[] {
   const dir = path.join(process.cwd(), "public", "projekte", folder);
 
@@ -49,16 +53,28 @@ export function loadProjectGallery(
     const files = preferWebVideos(
       fs
         .readdirSync(dir)
-        .filter((file) => MEDIA_EXT.test(file))
+        .filter(
+          (file) =>
+            MEDIA_EXT.test(file) && !file.toLowerCase().includes("poster"),
+        )
         .sort((a, b) => a.localeCompare(b, "de", { numeric: true })),
     );
 
+    const ranked = options?.order?.length
+      ? [...files].sort((a, b) => {
+          const rankA = options.order?.indexOf(a) ?? Number.MAX_SAFE_INTEGER;
+          const rankB = options.order?.indexOf(b) ?? Number.MAX_SAFE_INTEGER;
+          if (rankA !== rankB) return rankA - rankB;
+          return a.localeCompare(b, "de", { numeric: true });
+        })
+      : files;
+
     const ordered = preferredCover
       ? [
-          ...files.filter((file) => file === preferredCover),
-          ...files.filter((file) => file !== preferredCover),
+          ...ranked.filter((file) => file === preferredCover),
+          ...ranked.filter((file) => file !== preferredCover),
         ]
-      : files;
+      : ranked;
 
     if (ordered.length > 0) {
       let imageCount = 0;
@@ -70,7 +86,8 @@ export function loadProjectGallery(
           videoCount += 1;
           return {
             src: toPublicUrl(folder, file),
-            alt: `${altPrefix} – Video ${videoCount}`,
+            alt:
+              options?.alts?.[file] ?? `${altPrefix} – Video ${videoCount}`,
             type,
           };
         }
@@ -78,7 +95,7 @@ export function loadProjectGallery(
         imageCount += 1;
         return {
           src: toPublicUrl(folder, file),
-          alt: `${altPrefix} – Foto ${imageCount}`,
+          alt: options?.alts?.[file] ?? `${altPrefix} – Foto ${imageCount}`,
           type,
         };
       });

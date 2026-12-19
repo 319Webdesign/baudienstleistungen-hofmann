@@ -78,6 +78,10 @@ export function ProjectCaseStudy({
     imagesOnly[3] ??
     imagesOnly[1] ??
     midImageA;
+  const mediaFit = project.portraitMedia
+    ? "object-cover"
+    : "object-cover transition-transform duration-700 hover:scale-105";
+  const mediaFrame = "aspect-[4/3]";
   const resultImage =
     (project.resultFile
       ? findGalleryImageByFile(imagesOnly, project.resultFile)
@@ -214,7 +218,12 @@ export function ProjectCaseStudy({
             </FadeIn>
 
             <FadeIn direction="from-center-right" delay={80} className="min-w-0">
-              <ImageCarousel items={gallery} />
+              <ImageCarousel
+                items={gallery}
+                frameClassName={
+                  project.portraitMedia ? "aspect-[4/3]" : undefined
+                }
+              />
             </FadeIn>
           </div>
         </div>
@@ -239,13 +248,13 @@ export function ProjectCaseStudy({
             </ul>
           </FadeIn>
           <FadeIn direction="from-center-right" delay={80}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+            <div className={`relative ${mediaFrame} overflow-hidden rounded-2xl shadow-lg`}>
               <Image
                 src={challengeImage.src}
                 alt={challengeImage.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className={mediaFit}
               />
             </div>
           </FadeIn>
@@ -289,24 +298,24 @@ export function ProjectCaseStudy({
       <section className="bg-surface py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
           <FadeIn direction="from-center-left">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+            <div className={`relative ${mediaFrame} overflow-hidden rounded-2xl shadow-lg`}>
               <Image
                 src={midImageA.src}
                 alt={midImageA.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className={mediaFit}
               />
             </div>
           </FadeIn>
           <FadeIn direction="from-center-right" delay={80}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+            <div className={`relative ${mediaFrame} overflow-hidden rounded-2xl shadow-lg`}>
               <Image
                 src={midImageB.src}
                 alt={midImageB.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className={mediaFit}
               />
             </div>
           </FadeIn>
@@ -363,13 +372,13 @@ export function ProjectCaseStudy({
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <FadeIn direction="from-center-left" className="order-2 lg:order-1">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+            <div className={`relative ${mediaFrame} overflow-hidden rounded-2xl shadow-lg`}>
               <Image
                 src={resultImage.src}
                 alt={resultImage.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className={mediaFit}
               />
             </div>
           </FadeIn>

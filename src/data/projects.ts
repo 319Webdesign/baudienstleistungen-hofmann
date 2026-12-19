@@ -34,7 +34,8 @@ export type ProjectSlug =
   | "podeste"
   | "diel-georgenhausen"
   | "abel-ruesselsheim"
-  | "schraeder-gessner";
+  | "schraeder-gessner"
+  | "betonbodenplatte-pool";
 
 export type ProjectWorkIcon =
   | "shovel"
@@ -48,7 +49,7 @@ export type ProjectWorkIcon =
   | "ruler";
 
 export type ProjectMeta = {
-  location: string;
+  location?: string;
   completion?: string;
   duration?: string;
   service: string;
@@ -89,6 +90,12 @@ export type Project = {
   challengeFile?: string;
   /** Bild für die Ergebnis-Sektion */
   resultFile?: string;
+  /** Optionale Reihenfolge der Galerie-Dateien */
+  galleryOrder?: string[];
+  /** Optionale Alt-Texte je Galerie-Datei */
+  galleryAlts?: Record<string, string>;
+  /** Hochformatige Projektfotos vollständig zeigen, ohne den Bildaufbau zu ändern */
+  portraitMedia?: boolean;
   category: ProjectCategory;
   filterCategories: ProjectFilter[];
   description: string;
@@ -123,6 +130,8 @@ export type Project = {
   /** Premium-Referenz auf der Projektkarte hervorheben */
   premium?: boolean;
   faqs: FAQItem[];
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export const projectFilters: ProjectFilter[] = [
@@ -188,6 +197,181 @@ const defaultTrustFaqs = (
 ];
 
 export const projects: Project[] = [
+  {
+    id: "betonbodenplatte-pool",
+    slug: "betonbodenplatte-pool",
+    title: "Betonbodenplatte für einen Pool – Präzision als Fundament",
+    folder: "betonbodenplatte",
+    coverFile: "pool-betonbodenplatte-ergebnis.webp",
+    challengeFile: "poolfundament-schalung.webp",
+    midFiles: [
+      "poolfundament-stahlbewehrung.webp",
+      "poolfundament-betonlieferung.webp",
+    ],
+    resultFile: "pool-betonbodenplatte-ergebnis.webp",
+    portraitMedia: true,
+    galleryOrder: [
+      "pool-betonbodenplatte-ergebnis.webp",
+      "poolfundament-schalung.webp",
+      "poolfundament-vorbereitung.webp",
+      "poolfundament-noppenbahn.webp",
+      "poolfundament-bewehrung-detail.webp",
+      "poolfundament-stahlbewehrung.webp",
+      "poolfundament-bewehrung-gesamt.webp",
+      "poolfundament-betonlieferung.webp",
+      "poolfundament-betonpumpe.webp",
+      "poolfundament-projektvideo.mp4",
+      "poolfundament-fertige-bodenplatte.webp",
+      "poolfundament-bodenplatte-nass.webp",
+      "poolfundament-bodenplatte-fertig.webp",
+    ],
+    galleryAlts: {
+      "pool-betonbodenplatte-ergebnis.webp":
+        "Fertiggestellte Betonbodenplatte mit aufgestelltem Gartenpool",
+      "poolfundament-schalung.webp":
+        "Vorbereitung der Schalung für eine Pool-Bodenplatte",
+      "poolfundament-vorbereitung.webp":
+        "Vorbereitete Fundamentfläche mit Schalung und Noppenbahn in der Baugrube",
+      "poolfundament-noppenbahn.webp":
+        "Schalung, Noppenbahn und vorbereitete Abstandhalter für die Bewehrung",
+      "poolfundament-bewehrung-detail.webp":
+        "Detailaufnahme der Stahlbewehrung auf Abstandhaltern in der Pool-Bodenplatte",
+      "poolfundament-stahlbewehrung.webp":
+        "Stahlbewehrung innerhalb der vorbereiteten Fundamentschalung",
+      "poolfundament-bewehrung-gesamt.webp":
+        "Gesamtaufnahme der eingebauten Stahlbewehrung für das Poolfundament",
+      "poolfundament-betonlieferung.webp":
+        "Betonlieferung für ein privates Poolfundament",
+      "poolfundament-betonpumpe.webp":
+        "Betonpumpe bei Fundamentarbeiten im Garten",
+      "poolfundament-projektvideo.mp4":
+        "Betonpumpe mit Verteilermast bei der Betonage des Poolfundaments",
+      "poolfundament-fertige-bodenplatte.webp":
+        "Frisch betonierte Bodenplatte für einen privaten Pool",
+      "poolfundament-bodenplatte-nass.webp":
+        "Frisch betonierte Pool-Bodenplatte mit noch feuchter Betonoberfläche",
+      "poolfundament-bodenplatte-fertig.webp":
+        "Fertiggestellte Stahlbetonbodenplatte als Grundlage für den Gartenpool",
+    },
+    category: "Betonarbeiten",
+    filterCategories: ["Spezialprojekte", "Betonarbeiten"],
+    description:
+      "Herstellung einer bewehrten Betonbodenplatte für einen privaten Pool. Von der Vorbereitung des Fundaments über die Bewehrung bis zur Betonage stand die präzise Ausführung im Mittelpunkt.",
+    longDescription:
+      "Ein eigener Pool im Garten beginnt mit einer zuverlässigen und präzise ausgeführten Grundlage. Bei diesem individuellen Bauvorhaben übernahm Baudienstleistungen Hofmann die Herstellung einer bewehrten Betonbodenplatte für einen privaten Pool. Von der Vorbereitung über die Schalungs- und Bewehrungsarbeiten bis hin zur Betonage stand insbesondere die Genauigkeit der Ausführung im Mittelpunkt.",
+    image: {
+      src: "/projekte/betonbodenplatte/pool-betonbodenplatte-ergebnis.webp",
+      alt: "Fertiggestellte Betonbodenplatte mit aufgestelltem Gartenpool",
+    },
+    href: "/projekte/betonbodenplatte-pool",
+    meta: {
+      completion: "Abgeschlossen",
+      service: "Fundament- und Betonarbeiten",
+      client: "Privatkunde",
+    },
+    challenge:
+      "Die Besonderheit dieses Projekts lag in der Kombination aus den örtlichen Gegebenheiten, der Baustellenlogistik und den hohen Anforderungen an die Genauigkeit der fertigen Betonoberfläche.",
+    challengePoints: [
+      "Hohe Maßgenauigkeit für die vorgesehene Poolanlage",
+      "Arbeiten innerhalb einer bereits ausgehobenen Baugrube",
+      "Betonage mit Betonpumpe und 24-Meter-Verteilermast",
+      "Gleichmäßige Betonoberfläche als Aufstellfläche",
+    ],
+    works: [
+      {
+        title: "Fundamentvorbereitung",
+        description:
+          "Vorbereitung der Fundamentfläche innerhalb der Baugrube für die Herstellung der Pool-Bodenplatte.",
+        icon: "shovel",
+      },
+      {
+        title: "Schalung & Bewehrung",
+        description:
+          "Herstellung der Schalung sowie Vorbereitung und Einbau der Stahlbewehrung.",
+        icon: "layers",
+      },
+      {
+        title: "Betonage",
+        description:
+          "Betonage mittels Betonpumpe und Herstellung einer gleichmäßigen Betonoberfläche.",
+        icon: "brick",
+      },
+      {
+        title: "Präzise Ausführung",
+        description:
+          "Passgenaue Stahlbetonbodenplatte als Grundlage für die spätere Aufstellung des Pools.",
+        icon: "ruler",
+      },
+    ],
+    process: [
+      {
+        title: "Vorbereitung und Schalung",
+        description:
+          "Die Fläche in der Baugrube wurde vorbereitet und die Schalung für die Bodenplatte eingerichtet.",
+      },
+      {
+        title: "Bewehrung",
+        description:
+          "Die Stahlbewehrung wurde innerhalb der vorgesehenen Fundamentfläche eingebaut.",
+      },
+      {
+        title: "Betonage",
+        description:
+          "Mit einer Betonpumpe wurde der Beton zum Einbauort gefördert und in die Schalung eingebracht.",
+      },
+      {
+        title: "Fertigstellung",
+        description:
+          "Die Bodenplatte wurde mit gleichmäßiger Oberfläche als Grundlage für den Pool fertiggestellt.",
+      },
+    ],
+    result:
+      "Entstanden ist eine präzise ausgeführte Stahlbetonbodenplatte, auf der die Poolanlage anschließend aufgestellt werden konnte. Der dokumentierte Leistungsumfang bezieht sich auf die Herstellung der Betonbodenplatte.",
+    resultHighlights: [
+      "Bewehrte Betonbodenplatte für einen privaten Pool",
+      "Schalung, Stahlbewehrung und Betonage",
+      "Präzise Grundlage für die Poolaufstellung",
+    ],
+    seoTitle: "Betonbodenplatte für Pool | Baudienstleistungen Hofmann",
+    seoDescription:
+      "Präzise Betonbodenplatte für einen privaten Pool: Schalung, Stahlbewehrung und Betonage. Entdecken Sie das Referenzprojekt von BD Hofmann.",
+    testimonials: [
+      {
+        quote:
+          "Sehr zuverlässig und sauber und auf jeden Fall eine 1 a - Arbeit und perfekte Betreuung. Sehr zu empfehlen! Die Präzision mit der hier gearbeitet wurde , war für unser Projekt (Pool) sehr wichtig. Der Pooltechniker war begeistert, dass das Millimetergenau gepasst hat. Er habe da schon andere Vorbereitungen erlebt. Schlecht ist, wenn der Pool nicht wirklich gerade steht, denn dann ist die Wasseroberfläche auch schief. Zum Glück hatten wir uns für Betonbau Hofmann entschieden, denn die können das perfekt",
+        author: "Jessika Tips",
+        role: "Google-Bewertung",
+        rating: 5,
+      },
+    ],
+    faqs: [
+      {
+        id: "leistungen-pool",
+        question: "Welche Leistungen wurden bei diesem Poolfundament ausgeführt?",
+        answer:
+          "Baudienstleistungen Hofmann hat die Fundamentfläche vorbereitet, die Schalung hergestellt, die Stahlbewehrung eingebaut und die Betonbodenplatte betoniert. Der dokumentierte Leistungsumfang bezieht sich auf die Herstellung der Bodenplatte.",
+      },
+      {
+        id: "genauigkeit-pool",
+        question:
+          "Warum ist die Genauigkeit der Bodenplatte für einen Pool wichtig?",
+        answer:
+          "Bei vorgefertigten Poolanlagen können bereits geringe Höhenunterschiede die spätere Ausrichtung des Pools und den sichtbaren Wasserstand beeinflussen. Deshalb stand die präzise Ausführung der Stahlbetonbodenplatte im Mittelpunkt.",
+      },
+      {
+        id: "privat-pool",
+        question: "Arbeiten Sie auch für Privatkunden?",
+        answer:
+          "Ja. Baudienstleistungen Hofmann übernimmt Bauleistungen für Privatkunden ebenso wie für gewerbliche und öffentliche Auftraggeber.",
+      },
+      {
+        id: "gebiet-pool",
+        question: "In welchem Umkreis sind Sie tätig?",
+        answer:
+          "Projektanfragen aus Reinheim und Umgebung sowie dem näheren Umfeld können individuell geprüft werden. Das genaue Einsatzgebiet wird in der Anfrage abgestimmt.",
+      },
+    ],
+  },
   {
     id: "abel-lippstadt",
     slug: "abel-lippstadt",
@@ -1491,6 +1675,7 @@ export const projects: Project[] = [
 
 /** Reihenfolge innerhalb der Premium- bzw. Standard-Gruppe */
 const projectDisplayOrder: ProjectSlug[] = [
+  "betonbodenplatte-pool",
   "schueler-spachbruecken",
   "zoga-bau",
   "diel-georgenhausen",
@@ -1524,6 +1709,16 @@ export function getOrderedProjects(list: Project[] = projects): Project[] {
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+export function getProjectsByFilter(
+  filter: Exclude<ProjectFilter, "Alle">,
+  limit?: number,
+): Project[] {
+  const list = getOrderedProjects(
+    projects.filter((project) => project.filterCategories.includes(filter)),
+  );
+  return typeof limit === "number" ? list.slice(0, limit) : list;
 }
 
 export function getRelatedProjects(slug: string, limit = 3): Project[] {

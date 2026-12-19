@@ -10,6 +10,8 @@ import type { GalleryMedia } from "@/data/images";
 type ImageCarouselProps = {
   items: GalleryMedia[];
   className?: string;
+  contain?: boolean;
+  frameClassName?: string;
 };
 
 const SWIPE_THRESHOLD = 50;
@@ -40,7 +42,12 @@ function playVideo(video: HTMLVideoElement) {
   video.load();
 }
 
-export function ImageCarousel({ items, className }: ImageCarouselProps) {
+export function ImageCarousel({
+  items,
+  className,
+  contain = false,
+  frameClassName,
+}: ImageCarouselProps) {
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [mounted, setMounted] = useState(() => new Set([0]));
@@ -212,7 +219,12 @@ export function ImageCarousel({ items, className }: ImageCarouselProps) {
   return (
     <>
       <div className={cn("w-full min-w-0 max-w-full space-y-4", className)}>
-        <div className="relative aspect-[16/10] w-full max-w-full overflow-hidden rounded-xl bg-surface shadow-lg">
+        <div
+          className={cn(
+            "relative w-full max-w-full overflow-hidden rounded-xl bg-surface shadow-lg",
+            frameClassName ?? "aspect-[16/10]",
+          )}
+        >
           {items.map((item, itemIndex) => {
             if (!mounted.has(itemIndex)) return null;
             const isActive = itemIndex === index;
@@ -268,7 +280,10 @@ export function ImageCarousel({ items, className }: ImageCarouselProps) {
                   quality={75}
                   priority={itemIndex === 0}
                   loading={itemIndex === 0 ? "eager" : "lazy"}
-                  className="object-cover transition-transform duration-700 hover:scale-[1.02]"
+                  className={cn(
+                    "transition-transform duration-700 hover:scale-[1.02]",
+                    contain ? "object-contain" : "object-cover",
+                  )}
                 />
               </button>
             );

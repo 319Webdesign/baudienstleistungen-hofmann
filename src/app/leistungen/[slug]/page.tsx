@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CTASection } from "@/components/sections/CTASection";
 import { ServiceNewsSection } from "@/components/news/ServiceNewsSection";
+import { ServiceProjectsSection } from "@/components/sections/ServiceProjectsSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
@@ -127,6 +128,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
       </section>
 
+      <ServiceProjectsSection serviceSlug={service.slug} />
       <ServiceNewsSection serviceSlug={service.slug} />
       <CTASection />
     </>
