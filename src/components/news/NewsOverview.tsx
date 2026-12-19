@@ -15,10 +15,11 @@ type NewsCategoryOption = {
 
 type NewsOverviewProps = {
   posts: NewsCardModel[];
-  featuredId?: string;
   categories: NewsCategoryOption[];
   initialCategory?: string;
 };
+
+const HIGHLIGHT_COUNT = 3;
 
 function resolveCategory(value: string | undefined, categories: NewsCategoryOption[]) {
   if (value && categories.some((category) => category.id === value)) return value;
@@ -27,7 +28,6 @@ function resolveCategory(value: string | undefined, categories: NewsCategoryOpti
 
 export function NewsOverview({
   posts,
-  featuredId,
   categories,
   initialCategory,
 }: NewsOverviewProps) {
@@ -41,20 +41,16 @@ export function NewsOverview({
   };
   const showFilters = categories.length >= 2;
 
-  const featured = useMemo(
-    () => posts.find((post) => post.id === featuredId),
-    [featuredId, posts],
+  const filtered = useMemo(
+    () =>
+      active === "alle"
+        ? posts
+        : posts.filter((post) => post.category === active),
+    [active, posts],
   );
 
-  const showFeatured = Boolean(
-    featured && (active === "alle" || active === featured?.category),
-  );
-
-  const grid = posts.filter((post) => {
-    if (showFeatured && post.id === featured?.id) return false;
-    if (active !== "alle" && post.category !== active) return false;
-    return true;
-  });
+  const highlighted = filtered.slice(0, HIGHLIGHT_COUNT);
+  const rest = filtered.slice(HIGHLIGHT_COUNT);
 
   const activeLabel =
     active === "alle"
@@ -63,53 +59,59 @@ export function NewsOverview({
 
   return (
     <>
-      {showFeatured && featured ? (
-        <section className="bg-surface py-16 sm:py-20 lg:py-24" aria-label="Hervorgehobener Beitrag">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <FeaturedNews post={featured} />
-          </div>
-        </section>
-      ) : null}
+      <section className="bg-surface py-16 sm:py-20 lg:py-24" aria-labelledby="neueste-beitraege">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading id="neueste-beitraege" title="Neueste Beiträge" />
 
-      {posts.length > 1 ? (
-        <section className="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="alle-neuigkeiten">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeading id="alle-neuigkeiten" title="Alle Neuigkeiten im Überblick" />
-
-            {showFilters ? (
-              <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Neuigkeiten filtern">
-                <FilterButton active={active === "alle"} onClick={() => selectCategory("alle")}>
-                  Alle Beiträge
+          {showFilters ? (
+            <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Neuigkeiten filtern">
+              <FilterButton active={active === "alle"} onClick={() => selectCategory("alle")}>
+                Alle Beiträge
+              </FilterButton>
+              {categories.map((category) => (
+                <FilterButton
+                  key={category.id}
+                  active={active === category.id}
+                  onClick={() => selectCategory(category.id)}
+                >
+                  {category.label}
                 </FilterButton>
-                {categories.map((category) => (
-                  <FilterButton
-                    key={category.id}
-                    active={active === category.id}
-                    onClick={() => selectCategory(category.id)}
-                  >
-                    {category.label}
-                  </FilterButton>
-                ))}
-              </div>
-            ) : null}
+              ))}
+            </div>
+          ) : null}
 
-            <p className="sr-only" aria-live="polite">
-              {grid.length === 1
-                ? `1 Beitrag in ${activeLabel}`
-                : `${grid.length} Beiträge in ${activeLabel}`}
-            </p>
+          <p className="sr-only" aria-live="polite">
+            {filtered.length === 1
+              ? `1 Beitrag in ${activeLabel}`
+              : `${filtered.length} Beiträge in ${activeLabel}`}
+          </p>
 
-            {grid.length > 0 ? (
-              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {grid.map((post, index) => (
-                  <NewsCard key={post.id} post={post} index={index} />
-                ))}
-              </div>
-            ) : (
-              <p className="mt-10 text-muted">
-                In dieser Kategorie ist derzeit nur der hervorgehobene Beitrag sichtbar.
-              </p>
-            )}
+          {highlighted.length > 0 ? (
+            <div className="mt-10 grid gap-8">
+              {highlighted.map((post, index) => (
+                <FeaturedNews
+                  key={post.id}
+                  post={post}
+                  titleAs={index === 0 ? "h2" : "h3"}
+                  priority={index === 0}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-10 text-muted">In dieser Kategorie sind derzeit keine Beiträge sichtbar.</p>
+          )}
+        </div>
+      </section>
+
+      {rest.length > 0 ? (
+        <section className="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="weitere-neuigkeiten">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading id="weitere-neuigkeiten" title="Weitere Neuigkeiten" />
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {rest.map((post, index) => (
+                <NewsCard key={post.id} post={post} index={index} />
+              ))}
+            </div>
           </div>
         </section>
       ) : null}

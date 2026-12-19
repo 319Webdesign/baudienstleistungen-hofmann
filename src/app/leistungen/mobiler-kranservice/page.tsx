@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { CraneServiceView } from "@/components/crane/CraneServiceView";
 import { ServiceNewsSection } from "@/components/news/ServiceNewsSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FadeIn } from "@/components/ui/FadeIn";
+import { getProjectBySlug } from "@/data/projects";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   craneClosing,
@@ -39,6 +43,29 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+function CraneReferenceProject() {
+  const project = getProjectBySlug("rueckbau-mobilfunkstandort");
+  if (!project) return null;
+
+  return (
+    <section className="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="kran-referenzprojekt">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <FadeIn>
+          <SectionHeading
+            id="kran-referenzprojekt"
+            eyebrow="Referenzprojekt"
+            title="Rückbau mit schwerer Krantechnik"
+            description="Beim Rückbau eines Mobilfunkstandortes im Wald wurde ein großer Lkw-Ladekran eingesetzt. Das Fahrzeug gehört nicht zum Fuhrpark von Baudienstleistungen Hofmann. Die Arbeiten zeigen, wie Baustellenlogistik und Krankoordination bei beengten Platzverhältnissen zusammenkommen."
+          />
+        </FadeIn>
+        <div className="mt-12 max-w-md">
+          <ProjectCard project={project} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function MobilerKranservicePage() {
   const media = loadCraneMedia();
   const canonical = canonicalUrl(craneServicePath);
@@ -62,6 +89,7 @@ export default function MobilerKranservicePage() {
       />
       <JsonLd data={buildFaqJsonLd(craneFaqs)} />
       <CraneServiceView media={media} />
+      <CraneReferenceProject />
       <ServiceNewsSection serviceSlug={craneServiceSlug} />
       <CTASection
         eyebrow={craneClosing.eyebrow}

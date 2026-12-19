@@ -75,7 +75,137 @@ const jobVideo = {
 
 const jobMedia = "/aktuelles/wanddurchbrueche-stahltraeger-reinheim-spachbruecken";
 
+const rueckbauMedia = "/projekte/mobilabbau";
+const rueckbauImage = {
+  width: 1200,
+  height: 1600,
+} as const;
+const rueckbauVideo = {
+  width: 576,
+  height: 1024,
+} as const;
+
 export const newsArticles: NewsArticle[] = [
+  {
+    id: "acht-tonnen-am-haken-rueckbau-mobilfunkstandort-2026",
+    slug: "acht-tonnen-am-haken-rueckbau-mobilfunkstandort",
+    title: "8 Tonnen am Haken – Rückbau mitten im Wald",
+    excerpt:
+      "Acht Tonnen schwer, mitten im Wald und wenig Platz zum Arbeiten. Ein außergewöhnliches Rückbauprojekt, bei dem schwere Technik und durchdachte Baustellenlogistik gefragt waren.",
+    lead: "Acht Tonnen schwer, mitten im Wald und wenig Platz zum Arbeiten. Ein außergewöhnliches Rückbauprojekt, bei dem schwere Technik und durchdachte Baustellenlogistik gefragt waren.",
+    category: "baustellen-projekte",
+    publishedAt: "2026-12-19",
+    status: "published",
+    cover: {
+      src: `${rueckbauMedia}/rueckbau-mobilfunkstandort-lkw-kran.webp`,
+      alt: "Großer Lkw-Ladekran von BBL Mietservice im Wald neben einem Mobilfunkmast",
+      ...rueckbauImage,
+    },
+    seoTitle: "8 Tonnen am Haken – Rückbau im Wald | BD Hofmann",
+    seoTitleAbsolute: true,
+    seoDescription:
+      "Acht Tonnen, wenig Platz und schwere Krantechnik: Einblicke in den außergewöhnlichen Rückbau eines Mobilfunkstandortes durch BD Hofmann.",
+    ogImage: {
+      src: `${rueckbauMedia}/rueckbau-mobilfunkstandort-lkw-kran.webp`,
+      alt: "Großer Lkw-Ladekran von BBL Mietservice im Wald neben einem Mobilfunkmast",
+      ...rueckbauImage,
+    },
+    relatedServices: ["spezialprojekte", "mobiler-kranservice"],
+    relatedProjects: ["rueckbau-mobilfunkstandort"],
+    opening: {
+      headline: "Wenn acht Tonnen bewegt werden müssen …",
+      stat: {
+        value: "8 Tonnen",
+        text: "Gewicht des Trafogebäudes beim Rückbau des Mobilfunkstandortes.",
+      },
+      summary: "Mitten im Wald. Wenig Platz. Schwere Technik im Einsatz.",
+    },
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Nicht jeder Arbeitstag bei Baudienstleistungen Hofmann beginnt auf einer gewöhnlichen Baustelle.",
+      },
+      {
+        type: "paragraph",
+        text: "Dieses Mal führte uns der Weg mitten in den Wald – zum Rückbau eines Mobilfunkstandortes mit einem rund acht Tonnen schweren Trafogebäude.",
+      },
+      {
+        type: "paragraph",
+        text: "Acht Tonnen bewegt man natürlich nicht mal eben mit der Schubkarre. Deshalb durfte bei diesem Projekt etwas größere Technik zum Einsatz kommen.",
+      },
+      {
+        type: "heading",
+        text: "Viel Gewicht, wenig Platz",
+      },
+      {
+        type: "paragraph",
+        text: "Die besondere Herausforderung bestand nicht allein im Gewicht des Gebäudes, sondern auch in den beengten Platzverhältnissen innerhalb des Waldgebietes.",
+      },
+      {
+        type: "paragraph",
+        text: "Zwischen Bäumen und vorhandenen baulichen Anlagen musste der Kraneinsatz auf die örtlichen Gegebenheiten abgestimmt werden.",
+      },
+      {
+        type: "mediaPair",
+        image: {
+          src: `${rueckbauMedia}/rueckbau-trafogebaeude-kraneinsatz.webp`,
+          alt: "Lkw-Ladekran zwischen Trafogebäude und Bäumen auf dem Mobilfunkstandort",
+          ...rueckbauImage,
+        },
+        video: {
+          src: `${rueckbauMedia}/mobilfunkstandort-rueckbau-trafogebaeude-kran.mp4`,
+          alt: "Trafogebäude hängt am Lkw-Ladekran über dem Einsatzfahrzeug",
+          caption: "Das rund acht Tonnen schwere Trafogebäude am Kran.",
+          poster: `${rueckbauMedia}/mobilfunkstandort-rueckbau-trafogebaeude-kran-poster.webp`,
+          ...rueckbauVideo,
+        },
+      },
+      {
+        type: "heading",
+        text: "Mit dem Abtransport war es noch nicht getan",
+      },
+      {
+        type: "paragraph",
+        text: "Nach der Entfernung des Trafogebäudes wurden auch die vorhandenen Streifenfundamente zurückgebaut und die Fläche anschließend wieder eingeebnet.",
+      },
+      {
+        type: "paragraph",
+        text: "Damit konnte ein weiteres außergewöhnliches Spezialprojekt erfolgreich abgeschlossen werden.",
+      },
+      {
+        type: "video",
+        src: `${rueckbauMedia}/mobilfunkstandort-rueckbau-streifenfundament-heben.mp4`,
+        alt: "Streifenfundament wird mit dem Kran aus der Baugrube gehoben",
+        caption: "Rückbau eines Streifenfundaments.",
+        poster: `${rueckbauMedia}/mobilfunkstandort-rueckbau-streifenfundament-heben-poster.webp`,
+        ...rueckbauVideo,
+      },
+      {
+        type: "heading",
+        text: "Genau solche Herausforderungen machen unseren Beruf interessant",
+      },
+      {
+        type: "paragraph",
+        text: "Abwechslungsreiche Baustellen, besondere Aufgaben und immer wieder neue Herausforderungen – genau das macht die Arbeit bei Baudienstleistungen Hofmann aus.",
+      },
+      {
+        type: "paragraph",
+        text: "Und wenn es einmal etwas schwerer wird, finden wir auch dafür eine passende Lösung.",
+      },
+      {
+        type: "paragraph",
+        text: "BD Hofmann – Bauen. Sanieren. Gestalten.",
+      },
+      {
+        type: "cta",
+        eyebrow: "Das vollständige Projekt",
+        title: "Ein außergewöhnlicher Rückbau im Detail",
+        text: "Entdecken Sie den vollständigen Projektablauf, weitere Baustellenaufnahmen und die besonderen Herausforderungen beim Rückbau dieses Mobilfunkstandortes.",
+        primaryLabel: "Zum vollständigen Projekt",
+        primaryHref: "/projekte/rueckbau-mobilfunkstandort",
+      },
+    ],
+  },
   {
     id: "wanddurchbrueche-stahltraeger-reinheim-2026",
     slug: "wanddurchbrueche-stahltraeger-reinheim-spachbruecken",
@@ -463,6 +593,11 @@ function assertBlock(block: NewsContentBlock, label: string) {
       return;
     case "video":
       assertMedia(block, label);
+      return;
+    case "mediaPair":
+      assertLocalAsset(block.image.src, `${label} Bild`);
+      if (!block.image.alt.trim()) throw new Error(`${label}: Alt-Text des Bilds fehlt.`);
+      assertMedia({ type: "video", ...block.video }, `${label} Video`);
       return;
     case "gallery":
       block.items.forEach((item, index) => assertMedia(item, `${label} Medium ${index + 1}`));

@@ -4,7 +4,6 @@ import { getPublishedNews } from "@/data/news";
 import {
   newsCategories,
   newsIndexPath,
-  selectFeaturedNews,
   toNewsCard,
 } from "@/data/news-types";
 import { PageHero } from "@/components/ui/PageHero";
@@ -22,8 +21,7 @@ const description =
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getPublishedNews();
-  const featured = selectFeaturedNews(posts);
-  const image = featured?.cover ?? images.hero;
+  const image = posts[0]?.cover ?? images.hero;
 
   return {
     title: "News & Aktuelles",
@@ -48,7 +46,6 @@ export default async function AktuellesPage({ searchParams }: AktuellesPageProps
   const params = await searchParams;
   const requested = Array.isArray(params.kategorie) ? params.kategorie[0] : params.kategorie;
   const posts = await getPublishedNews();
-  const featured = selectFeaturedNews(posts);
   const used = new Set(posts.map((post) => post.category));
   const categories = newsCategories.filter((category) => used.has(category.id));
   const initialCategory = categories.some((category) => category.id === requested)
@@ -77,7 +74,6 @@ export default async function AktuellesPage({ searchParams }: AktuellesPageProps
       {posts.length > 0 ? (
         <NewsOverview
           posts={posts.map(toNewsCard)}
-          featuredId={featured?.id}
           categories={categories.map((category) => ({
             id: category.id,
             label: category.label,

@@ -194,8 +194,10 @@ function Block({ block }: { block: NewsContentBlock }) {
           <video
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             poster={block.poster}
+            width={block.width}
+            height={block.height}
             aria-label={block.alt}
             className={
               portrait
@@ -207,6 +209,50 @@ function Block({ block }: { block: NewsContentBlock }) {
           </video>
           <Caption text={block.caption} />
         </figure>
+      );
+    }
+    case "mediaPair": {
+      const imagePortrait = Boolean(
+        block.image.width && block.image.height && block.image.height > block.image.width,
+      );
+      const videoPortrait = Boolean(
+        block.video.width && block.video.height && block.video.height > block.video.width,
+      );
+      return (
+        <div className="grid items-start gap-6 md:grid-cols-2 md:gap-8">
+          <figure className={imagePortrait ? "mx-auto w-fit max-w-full" : undefined}>
+            <Image
+              src={block.image.src}
+              alt={block.image.alt}
+              width={block.image.width ?? 1600}
+              height={block.image.height ?? 1067}
+              sizes="(max-width: 768px) 100vw, 28rem"
+              className={
+                imagePortrait ? "h-auto max-h-[40rem] w-auto max-w-full" : "h-auto w-full"
+              }
+            />
+            <Caption text={block.image.caption} />
+          </figure>
+          <figure className={videoPortrait ? "mx-auto w-fit max-w-full" : undefined}>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={block.video.poster}
+              width={block.video.width}
+              height={block.video.height}
+              aria-label={block.video.alt}
+              className={
+                videoPortrait
+                  ? "h-auto max-h-[40rem] w-auto max-w-full bg-primary"
+                  : "aspect-video w-full bg-primary object-cover"
+              }
+            >
+              <source src={block.video.src} type="video/mp4" />
+            </video>
+            <Caption text={block.video.caption} />
+          </figure>
+        </div>
       );
     }
     case "list": {
@@ -349,6 +395,11 @@ function Block({ block }: { block: NewsContentBlock }) {
     case "cta":
       return (
         <aside className="bg-primary px-6 py-8 text-white sm:px-8" aria-label={block.title}>
+          {block.eyebrow ? (
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-orange-light">
+              {block.eyebrow}
+            </p>
+          ) : null}
           <h2 className="text-2xl font-bold">{block.title}</h2>
           {block.text ? <p className="mt-3 leading-relaxed text-white/75">{block.text}</p> : null}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">

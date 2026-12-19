@@ -35,7 +35,8 @@ export type ProjectSlug =
   | "diel-georgenhausen"
   | "abel-ruesselsheim"
   | "schraeder-gessner"
-  | "betonbodenplatte-pool";
+  | "betonbodenplatte-pool"
+  | "rueckbau-mobilfunkstandort";
 
 export type ProjectWorkIcon =
   | "shovel"
@@ -199,6 +200,161 @@ const defaultTrustFaqs = (
 ];
 
 export const projects: Project[] = [
+  {
+    id: "rueckbau-mobilfunkstandort",
+    slug: "rueckbau-mobilfunkstandort",
+    title: "Rückbau eines Mobilfunkstandortes",
+    folder: "mobilabbau",
+    coverFile: "rueckbau-mobilfunkstandort-lkw-kran.webp",
+    challengeFile: "rueckbau-trafogebaeude-kraneinsatz.webp",
+    midFiles: [
+      "rueckbau-trafogebaeude-kraneinsatz.webp",
+      "rueckbau-mobilfunkstandort-lkw-kran.webp",
+    ],
+    resultFile: "rueckbau-mobilfunkstandort-lkw-kran.webp",
+    portraitMedia: true,
+    galleryOrder: [
+      "rueckbau-mobilfunkstandort-lkw-kran.webp",
+      "rueckbau-trafogebaeude-kraneinsatz.webp",
+      "mobilfunkstandort-rueckbau-vorbereitung.mp4",
+      "mobilfunkstandort-rueckbau-trafogebaeude-anheben.mp4",
+      "mobilfunkstandort-rueckbau-trafogebaeude-kran.mp4",
+      "mobilfunkstandort-rueckbau-kransteuerung.mp4",
+      "mobilfunkstandort-rueckbau-streifenfundament-heben.mp4",
+      "mobilfunkstandort-rueckbau-fundament-verladen.mp4",
+      "mobilfunkstandort-rueckbau-fundament-bagger.mp4",
+    ],
+    galleryAlts: {
+      "rueckbau-mobilfunkstandort-lkw-kran.webp":
+        "Großer Lkw-Ladekran von BBL Mietservice im Wald neben einem Mobilfunkmast",
+      "rueckbau-trafogebaeude-kraneinsatz.webp":
+        "Lkw-Ladekran zwischen Trafogebäude und Bäumen auf dem Mobilfunkstandort",
+      "mobilfunkstandort-rueckbau-vorbereitung.mp4":
+        "Trafogebäude vor dem Anheben, daneben Kranstütze und Bedienpersonal",
+      "mobilfunkstandort-rueckbau-trafogebaeude-anheben.mp4":
+        "Trafogebäude wird mit einem Hebegurt angehoben",
+      "mobilfunkstandort-rueckbau-trafogebaeude-kran.mp4":
+        "Trafogebäude hängt am Lkw-Ladekran über dem Einsatzfahrzeug",
+      "mobilfunkstandort-rueckbau-kransteuerung.mp4":
+        "Kranhaken und Ketten am Trafogebäude während der Steuerung des Hebevorgangs",
+      "mobilfunkstandort-rueckbau-streifenfundament-heben.mp4":
+        "Streifenfundament wird mit dem Kran aus der Baugrube gehoben",
+      "mobilfunkstandort-rueckbau-fundament-verladen.mp4":
+        "Fundamentteil hängt am Kran über der Ladefläche",
+      "mobilfunkstandort-rueckbau-fundament-bagger.mp4":
+        "Bagger arbeitet im freigelegten Fundamentbereich",
+    },
+    category: "Spezialprojekte",
+    filterCategories: ["Spezialprojekte"],
+    description:
+      "Rückbau eines Mobilfunkstandortes mitten im Wald inklusive eines rund acht Tonnen schweren Trafogebäudes, vorhandener Streifenfundamente und anschließender Wiederherstellung einer ebenen Fläche. Eine besondere Herausforderung für Baustellenlogistik und Rückbauarbeiten.",
+    longDescription:
+      "Nicht jedes Bauvorhaben findet unter idealen Bedingungen statt. Beim Rückbau eines Mobilfunkstandortes mitten im Wald waren insbesondere die örtlichen Platzverhältnisse, das Gewicht des vorhandenen Trafogebäudes und die anspruchsvolle Baustellenlogistik entscheidende Herausforderungen. Mit entsprechender Vorbereitung und dem Einsatz geeigneter Krantechnik konnte Baudienstleistungen Hofmann das außergewöhnliche Rückbauprojekt erfolgreich umsetzen.",
+    image: {
+      src: "/projekte/mobilabbau/rueckbau-mobilfunkstandort-lkw-kran.webp",
+      alt: "Großer Lkw-Ladekran von BBL Mietservice im Wald neben einem Mobilfunkmast",
+    },
+    href: "/projekte/rueckbau-mobilfunkstandort",
+    meta: {
+      completion: "Erfolgreich abgeschlossen",
+      service: "Rückbau und Baustellenlogistik",
+      size: "Trafogebäude rund 8 Tonnen",
+    },
+    challenge:
+      "Im Rahmen dieses Spezialprojekts übernahm Baudienstleistungen Hofmann umfangreiche Rückbauarbeiten an einem Mobilfunkstandort innerhalb eines Waldgebietes. Im Mittelpunkt stand die Entfernung eines bestehenden Trafogebäudes mit einem Gewicht von rund acht Tonnen. Darüber hinaus gehörten der Rückbau der vorhandenen Streifenfundamente sowie die anschließende Wiederherstellung einer ebenen Fläche zum Leistungsumfang. Die Kombination aus schwerer Last, begrenztem Arbeitsraum und den besonderen örtlichen Gegebenheiten machte dieses Vorhaben zu einem anspruchsvollen Spezialprojekt.",
+    challengePoints: [
+      "Acht Tonnen schwere Last: Das hohe Eigengewicht des Trafogebäudes erforderte den Einsatz geeigneter, leistungsstarker Krantechnik.",
+      "Beengte Platzverhältnisse: Die Lage innerhalb eines Waldgebietes stellte besondere Anforderungen an die Positionierung des Krans und die Organisation der Arbeiten.",
+      "Anspruchsvolle Baustellenlogistik: Die Rückbauarbeiten und der Kraneinsatz mussten auf die vorhandenen örtlichen Gegebenheiten abgestimmt werden.",
+      "Vollständiger Fundamentrückbau: Neben dem Trafogebäude mussten auch die vorhandenen Streifenfundamente entfernt und die Fläche anschließend wiederhergestellt werden.",
+    ],
+    works: [
+      {
+        title: "Rückbau eines Mobilfunkstandortes",
+        description:
+          "Rückbauarbeiten an einem Mobilfunkstandort innerhalb eines Waldgebietes.",
+        icon: "building",
+      },
+      {
+        title: "Trafogebäude entfernen",
+        description:
+          "Entfernung eines rund acht Tonnen schweren Trafogebäudes mit geeigneter Krantechnik und koordinierter Baustellenlogistik.",
+        icon: "settings",
+      },
+      {
+        title: "Fundamentrückbau",
+        description:
+          "Rückbau der vorhandenen Streifenfundamente nach der Entfernung des Trafogebäudes.",
+        icon: "layers",
+      },
+      {
+        title: "Fläche wiederherstellen",
+        description:
+          "Wiederherstellung einer ebenen Fläche nach Abschluss der Rückbauarbeiten.",
+        icon: "check",
+      },
+    ],
+    process: [
+      {
+        title: "Vorbereitung des Rückbaus",
+        description:
+          "Die begrenzten Platzverhältnisse innerhalb des Waldgebietes und das hohe Gewicht des Trafogebäudes wurden in der Vorbereitung berücksichtigt. Der Einsatz geeigneter Krantechnik bildete einen wesentlichen Bestandteil der Baustellenlogistik.",
+      },
+      {
+        title: "Einsatz schwerer Krantechnik",
+        description:
+          "Für die Entfernung des rund acht Tonnen schweren Trafogebäudes kam ein großer Lkw-Ladekran zum Einsatz. Die beengten Platzverhältnisse zwischen den umliegenden Bäumen und den vorhandenen baulichen Anlagen machten diesen Arbeitsschritt zu einer besonderen Herausforderung.",
+      },
+      {
+        title: "Rückbau der Streifenfundamente",
+        description:
+          "Auch die vorhandenen Streifenfundamente gehörten zum vereinbarten Rückbauumfang. Sie wurden entfernt, um die Voraussetzungen für die anschließende Wiederherstellung der Fläche zu schaffen.",
+      },
+      {
+        title: "Wiederherstellung der Fläche",
+        description:
+          "Nach Abschluss der Rückbauarbeiten wurde die Fläche wieder eingeebnet. Damit konnte das Bauvorhaben abgeschlossen und der ehemalige Standort des Trafogebäudes entsprechend der Aufgabenstellung wiederhergestellt werden.",
+      },
+    ],
+    result:
+      "Dieses Projekt zeigt, dass Baudienstleistungen Hofmann auch bei außergewöhnlichen Bauvorhaben und anspruchsvollen örtlichen Gegebenheiten individuelle Lösungen umsetzen kann. Das Trafogebäude und die Streifenfundamente wurden zurückgebaut. Anschließend wurde die Fläche wieder eingeebnet. Die Kombination aus Rückbauarbeiten, Fundamentarbeiten und koordinierter Baustellenlogistik ermöglichte die erfolgreiche Umsetzung dieses Spezialprojekts.",
+    resultHighlights: [
+      "Rückbau des kompletten Trafogebäudes",
+      "Rückbau der vorhandenen Streifenfundamente",
+      "Wiederherstellung einer ebenen Fläche",
+    ],
+    seoTitle: "Rückbau eines Mobilfunkstandortes | BD Hofmann",
+    seoDescription:
+      "Rückbau eines Mobilfunkstandortes mit 8 Tonnen schwerem Trafogebäude, Kraneinsatz und Fundamentrückbau. Entdecken Sie unser Spezialprojekt.",
+    faqs: [
+      {
+        id: "leistungen-mobilfunk-rueckbau",
+        question:
+          "Welche Leistungen wurden bei diesem Rückbau ausgeführt?",
+        answer:
+          "Baudienstleistungen Hofmann hat den Mobilfunkstandort zurückgebaut, das rund acht Tonnen schwere Trafogebäude entfernt, die vorhandenen Streifenfundamente zurückgebaut und die Fläche anschließend wieder eingeebnet.",
+      },
+      {
+        id: "herausforderung-mobilfunk-rueckbau",
+        question:
+          "Was machte den Rückbau dieses Mobilfunkstandortes besonders?",
+        answer:
+          "Die besondere Herausforderung lag in der Kombination aus schwerer Last, beengten Platzverhältnissen innerhalb eines Waldgebietes und der anspruchsvollen Baustellenlogistik. Der Kraneinsatz musste auf die örtlichen Gegebenheiten abgestimmt werden.",
+      },
+      {
+        id: "kran-mobilfunk-rueckbau",
+        question: "Welche Krantechnik kam zum Einsatz?",
+        answer:
+          "Für die Entfernung des rund acht Tonnen schweren Trafogebäudes kam ein großer Lkw-Ladekran zum Einsatz. Die Aufnahmen zeigen ein Fahrzeug von BBL Mietservice.",
+      },
+      {
+        id: "privat-mobilfunk-rueckbau",
+        question: "Arbeiten Sie auch für Privatkunden?",
+        answer:
+          "Ja. Baudienstleistungen Hofmann übernimmt Bauleistungen für Privatkunden ebenso wie für gewerbliche und öffentliche Auftraggeber.",
+      },
+    ],
+  },
   {
     id: "betonbodenplatte-pool",
     slug: "betonbodenplatte-pool",
@@ -1678,6 +1834,7 @@ export const projects: Project[] = [
 
 /** Reihenfolge innerhalb der Premium- bzw. Standard-Gruppe */
 const projectDisplayOrder: ProjectSlug[] = [
+  "rueckbau-mobilfunkstandort",
   "betonbodenplatte-pool",
   "schueler-spachbruecken",
   "zoga-bau",

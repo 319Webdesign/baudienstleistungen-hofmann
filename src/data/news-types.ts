@@ -95,6 +95,18 @@ export type NewsContentBlock =
       width?: number;
       height?: number;
     }
+  | {
+      type: "mediaPair";
+      image: NewsImage;
+      video: {
+        src: string;
+        alt: string;
+        caption?: string;
+        poster?: string;
+        width?: number;
+        height?: number;
+      };
+    }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "specs"; title?: string; rows: NewsSpecRow[] }
   | { type: "highlight"; title?: string; text: string }
@@ -103,6 +115,7 @@ export type NewsContentBlock =
   | { type: "links"; title?: string; items: Array<{ href: string; label: string }> }
   | {
       type: "cta";
+      eyebrow?: string;
       title: string;
       text?: string;
       primaryLabel: string;
@@ -244,13 +257,6 @@ export function toNewsCard(article: NewsArticle): NewsCardModel {
     publishedAtLabel: formatNewsDate(article.publishedAt),
     cover: article.cover,
   };
-}
-
-export function selectFeaturedNews(
-  posts: NewsArticle[],
-): NewsArticle | undefined {
-  if (posts.length === 0) return undefined;
-  return posts.find((post) => post.featured) ?? posts[0];
 }
 
 export function getRelatedNews(

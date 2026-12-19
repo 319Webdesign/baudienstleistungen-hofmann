@@ -62,6 +62,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const related = getRelatedProjects(project.slug, 3);
+
   const gallery = loadProjectGallery(
     project.folder,
     project.title,
@@ -72,7 +74,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       alts: project.galleryAlts,
     },
   );
-  const related = getRelatedProjects(project.slug, 3);
 
   return (
     <ProjectCaseStudy
